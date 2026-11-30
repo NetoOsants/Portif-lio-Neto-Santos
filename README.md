@@ -4,7 +4,7 @@
 
 ## Sobre o projeto
 
-Este repositório reúne o protótipo do meu portfólio pessoal. Ele foi pensado para apresentar minha trajetória como estudante de Engenharia da Computação, minhas habilidades em desenvolvimento e projetos que construí do banco de dados à interface.
+Este repositório reúne o protótipo do meu portfólio pessoal. Ele foi pensado para apresentar minha trajetória como estudante de Engenharia da Software, minhas habilidades em desenvolvimento e projetos que construí do banco de dados à interface.
 
 Atualmente, tenho 19 anos e curso o 2º período de Engenharia de Software. Tenho interesse em desenvolver sistemas úteis, unindo lógica de back-end e interfaces claras para as pessoas que vão utilizá-las.
 
