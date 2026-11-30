@@ -10,7 +10,7 @@ Atualmente, tenho 19 anos e curso o 2º período de Engenharia de Software. Tenh
 
 ## Protótipo no Figma
 
-[Abrir o protótipo no Figma]https://venue-good-56204882.figma.site/)
+[Abrir o protótipo no Figma](https://venue-good-56204882.figma.site/)
 
 ## Estrutura do portfólio
 
