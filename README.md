@@ -1,4 +1,12 @@
-# Portfólio — Neto Santos
+# Portfólio em React — Neto Santos
+
+[Visitar o portfólio](https://netoosants.github.io/Portif-lio-Neto-Santos/)
+
+Portfólio responsivo com os projetos Transágua SGOC, Adequa LGPD e Sistema bancário. A galeria usa componentes e estado do React para filtrar projetos e abrir seus detalhes.
+
+Para executar localmente, baixe o repositório e abra `index.html` no navegador. As bibliotecas e imagens estão incluídas.
+
+## Protótipo original
 
 > Protótipo de portfólio pessoal desenvolvido para o entregável da Trilha Front-end | Design de Experiência.
 
