@@ -6,6 +6,8 @@ Portfólio em React com dois estudos de caso interativos. Explore quatro telas d
 
 Para executar localmente, baixe o repositório e abra `index.html` no navegador. As bibliotecas e imagens estão incluídas.
 
+A página [Sobre mim](https://netoosants.github.io/Portif-lio-Neto-Santos/sobre.html) reúne formação, habilidades, ferramentas e objetivo profissional. Os ícones de tecnologias são do [Devicon](https://github.com/devicons/devicon), com a licença na pasta `icones`.
+
 ## Protótipo original
 
 > Protótipo de portfólio pessoal desenvolvido para o entregável da Trilha Front-end | Design de Experiência.

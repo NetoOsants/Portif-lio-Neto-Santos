@@ -1,5 +1,3 @@
-const h = React.createElement;
-const github = "https://github.com/NetoOsants";
 const projects = [
   {
     id: "transagua", name: "Transágua SGOC", area: "Operações de campo",
@@ -146,18 +144,6 @@ function CaseStudy({project}) {
         h("span",{"aria-live":"polite"},(index+1)+" / "+project.screens.length+" · "+screen[1]),h("button",{className:"viewer-button",onClick:()=>advance(1)},"Próxima"))));
 }
 
-function Contact() {
-  const links = [
-    ["E-mail","sneto8358@gmail.com","mailto:sneto8358@gmail.com"],
-    ["Telefone","(98) 99243-1819","tel:+5598992431819"],
-    ["GitHub","NetoOsants",github]
-  ];
-  return h("footer",{id:"contato",className:"contact"},
-    h("h2",null,"Contato"),
-    h("address",null,links.map(([label,value,href])=>h("a",{href,key:label},
-      h("span",null,label),h("strong",null,value)))));
-}
-
 function App() {
   const main = React.useRef(null);
   React.useEffect(() => {
@@ -183,16 +169,12 @@ function App() {
 
   return h(React.Fragment,null,
     h("a",{className:"skip",href:"#projetos"},"Pular para os projetos"),
-    h("header",null,h("a",{className:"monogram",href:"#nome","aria-label":"Neto Santos, início"},"NS"),
-      h("nav",{"aria-label":"Principal"},h("a",{href:"#projetos"},"Projetos"),h("a",{href:"#sobre"},"Sobre"),h("a",{href:"#contato"},"Contato"))),
+    h(SiteHeader),
     h("main",{ref:main},h(Hero),
       h("section",{id:"projetos","aria-labelledby":"estudos"},
         h("div",{className:"study-nav"},h("h2",{id:"estudos"},"Estudos de caso"),h("nav",{"aria-label":"Ir para um estudo de caso"},
           projects.map(project=>h("a",{className:project.id,key:project.id,href:"#"+project.id},project.name)))),
         h("div",{className:"study-list"},projects.map(project=>h(CaseStudy,{key:project.id,project}))))),
-    h("div",{className:"site-end"},
-      h("section",{id:"sobre",className:"about","aria-labelledby":"sobre-titulo"},h("h2",{id:"sobre-titulo"},"Sobre"),h("p",null,"Sou estudante de Engenharia de Software. Gosto de trabalhar nas duas pontas de um sistema, da lógica que organiza os dados à interface de quem vai usá-los."),
-        h("p",{className:"skills"},"Python · React · HTML · CSS")),
-      h(Contact)));
+    h(Contact));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(h(App));
