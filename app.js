@@ -29,16 +29,50 @@ function Photo({screen, ...props}) {
   return h("img", {src:"./telas/" + screen[0] + ".webp", alt:screen[2], ...props});
 }
 function Hero() {
+  const lastSpark = React.useRef(0);
+
+  function throwSparks(event, count) {
+    const art = event.currentTarget;
+    const bounds = art.getBoundingClientRect();
+    const layer = art.querySelector(".art-sparks");
+
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement("span");
+      const angle = (i / count + Math.random() * 0.35) * Math.PI * 2;
+      const distance = count === 1 ? 18 : 45 + Math.random() * 90;
+      const x = Math.cos(angle) * distance;
+      const y = Math.sin(angle) * distance;
+      spark.className = "spark";
+      spark.style.left = event.clientX - bounds.left + "px";
+      spark.style.top = event.clientY - bounds.top + "px";
+      spark.style.setProperty("--spark-color", i % 2 ? "#b3aaff" : "#ffb38d");
+      layer.append(spark);
+      const movement = spark.animate([
+        { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+        { opacity: 0, transform: "translate(" + x + "px, " + y + "px) scale(.18)" }
+      ], { duration: count === 1 ? 490 : 720, easing: "ease-out" });
+      movement.finished.then(() => spark.remove(), () => spark.remove());
+    }
+  }
+
   function moveArt(event) {
     if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const art = event.currentTarget;
     const bounds = art.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
-    art.style.setProperty("--turn-x", (0.5 - y) * 7 + "deg");
-    art.style.setProperty("--turn-y", (x - 0.5) * 8 + "deg");
+    art.style.setProperty("--turn-x", (0.5 - y) * 18 + "deg");
+    art.style.setProperty("--turn-y", (x - 0.5) * 21 + "deg");
     art.style.setProperty("--light-x", x * 100 + "%");
     art.style.setProperty("--light-y", y * 100 + "%");
+    if (event.timeStamp - lastSpark.current >= 24) {
+      throwSparks(event, 1);
+      lastSpark.current = event.timeStamp;
+    }
+  }
+  function tapArt(event) {
+    if (event.button !== 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    throwSparks(event, 12);
   }
   function resetArt(event) {
     const art = event.currentTarget;
@@ -52,31 +86,61 @@ function Hero() {
       h("p",{className:"role"},"Estudante de Engenharia de Software"),
       h("p",{className:"lead"},"Projeto sistemas para quem está em campo e para quem precisa dar sentido aos dados. Aqui estão duas formas de transformar rotinas de trabalho em interfaces."),
       h("div",{className:"actions"},h("a",{className:"button",href:"#projetos"},"Explorar projetos"),h("a",{className:"textlink",href:"#sobre"},"Sobre mim"))),
-    h("div",{className:"art",onPointerMove:moveArt,onPointerLeave:resetArt},
-      h("img",{src:"./orbita.jpg",alt:"",fetchPriority:"high"})));
+    h("div",{className:"art",onPointerMove:moveArt,onPointerLeave:resetArt,onPointerDown:tapArt},
+      h("img",{src:"./orbita.jpg",alt:"",fetchPriority:"high"}),
+      h("div",{className:"orbit orbit-a","aria-hidden":true}),
+      h("div",{className:"orbit orbit-b","aria-hidden":true}),
+      h("div",{className:"art-sparks","aria-hidden":true})));
 }
 
 function CaseStudy({project}) {
   const [index, setIndex] = React.useState(0);
   const dialog = React.useRef(null);
+  const touchStart = React.useRef(null);
+  const swiped = React.useRef(false);
   const screen = project.screens[index];
   function advance(offset) {
     setIndex(previous => (previous + offset + project.screens.length) % project.screens.length);
+  }
+  function startSwipe(event) {
+    swiped.current = false;
+    touchStart.current = event.touches.length === 1 ? event.touches[0] : null;
+  }
+  function endSwipe(event) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length > 0) return;
+    const end = event.changedTouches[0];
+    const horizontal = end.clientX - start.clientX;
+    const vertical = end.clientY - start.clientY;
+    if (Math.abs(horizontal) < 45 || Math.abs(horizontal) <= Math.abs(vertical) * 1.25) return;
+    swiped.current = true;
+    advance(horizontal < 0 ? 1 : -1);
+  }
+  function openGallery(event) {
+    if (swiped.current && event.detail !== 0) {
+      swiped.current = false;
+      return;
+    }
+    dialog.current.showModal();
   }
   return h("article", {className:"study " + project.id, id:project.id},
     h("div", {className:"case-head"},
       h("div",null,h("p",{className:"area"},project.area),h("h3",null,project.name)),
       h("div",null,h("p",{className:"question"},project.intro),h("p",{className:"summary"},project.summary))),
     h("div",{className:"exhibit"},
-      h("div",{className:"display"},
-        h("button",{type:"button",className:"image-button",onClick:()=>dialog.current.showModal(),"aria-label":"Ampliar " + screen[1] + " de " + project.name},
-          h(Photo,{screen,loading:"lazy"}),h("span",{className:"expand"},"Ampliar ⤢"))),
+      h("div",{className:"display",onTouchStart:startSwipe,onTouchEnd:endSwipe,
+        onTouchCancel:()=>{touchStart.current=null;},
+        onPointerDown:event=>{if(event.pointerType==="mouse") swiped.current=false;}},
+        h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
+          h(Photo,{key:screen[0],screen,decoding:"async"}),h("span",{className:"expand"},"Ampliar ⤢"))),
       h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
         project.screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},
           h(Photo,{screen:item,alt:"",loading:"lazy"}),h("span",null,item[1]))))),
+    h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
     h("div",{className:"caption","aria-live":"polite"},
       h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),
-      h("div",null,h("h4",null,screen[2]),h("p",null,screen[3]))),
+      h("div",{key:screen[0],className:"caption-content"},h("h4",null,screen[2]),h("p",null,screen[3]))),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,
       onKeyDown:event=>{if(event.key==="ArrowLeft"){event.preventDefault();advance(-1)} if(event.key==="ArrowRight"){event.preventDefault();advance(1)}}},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),h("button",{className:"viewer-button",onClick:()=>dialog.current.close()},"Fechar")),

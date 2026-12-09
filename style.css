@@ -36,8 +36,24 @@ p { line-height: 1.55 }
 .button { display: inline-block; border-radius: 2rem; background: var(--accent); color: #231625; padding: .8rem 1.4rem; font-weight: 650 }
 .button:hover { background: #ffc3af }
 .textlink { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .32em }
-.art { position: relative; overflow: hidden; border-radius: 1.5rem; background: #171936; aspect-ratio: 1.45 }
-.art img { width: 100%; height: 100%; object-fit: cover; display: block }
+.art { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.5rem; background: #171936; aspect-ratio: 1.45 }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none }
+.orbit, .art-sparks { position: absolute; pointer-events: none }
+.orbit {
+  top: 50%; left: 50%; width: 90%; height: 51%; border-radius: 50%;
+  border: 1px solid #fcae9877; box-shadow: inset 0 0 12px #ff8a6029, 0 0 18px #ff8a6029;
+  transform: translate(-50%,-50%) rotate(-22deg);
+}
+.orbit-b {
+  width: 93%; height: 48%; border-color: #b0a2ff77;
+  box-shadow: inset 0 0 14px #9b87ff39, 0 0 16px #9b87ff39;
+  transform: translate(-50%,-50%) rotate(24deg);
+}
+.art-sparks { inset: 0; z-index: 2 }
+.spark {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--spark-color); box-shadow: 0 0 8px 2px var(--spark-color);
+}
 #projetos, .about, .contact { border-top: 1px solid var(--line); padding: clamp(2rem,4vw,4rem) 0 }
 h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.065em; line-height: 1.05 }
 .study-nav, .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
@@ -53,9 +69,9 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
 .summary,.caption p,.about p { color: var(--muted) }
 .summary { margin-top: .5rem; max-width: 62ch }
 .exhibit { display: grid; grid-template-columns: minmax(0,1fr) minmax(12.5rem,.28fr); border-radius: 1.3rem; border: 1px solid var(--line); overflow: hidden; background: #1b1c34 }
-.display { display: grid; place-items: center; background: radial-gradient(ellipse at 80% 2%,#955d6c,transparent 70%),linear-gradient(140deg,#343c68,#594355); padding: clamp(.8rem,2.8vw,2.6rem); min-width: 0 }
+.display { display: grid; place-items: center; touch-action: pan-y pinch-zoom; background: radial-gradient(ellipse at 80% 2%,#955d6c,transparent 70%),linear-gradient(140deg,#343c68,#594355); padding: clamp(.8rem,2.8vw,2.6rem); min-width: 0 }
 .adequa .display { background: radial-gradient(ellipse at 82% 0,#646db5,transparent 72%),linear-gradient(135deg,#353760,#2e487d) }
-.image-button { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.83; background: #fff; border: none; border-radius: .65rem; padding: 0; cursor: zoom-in; box-shadow: 0 .7rem 2.2rem #10102255 }
+.image-button { position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 1.83; background: #fff; border: none; border-radius: .65rem; padding: 0; cursor: zoom-in; box-shadow: 0 .7rem 2.2rem #10102255 }
 .image-button img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; border-radius: inherit }
 .expand { position: absolute; bottom: .6rem; right: .6rem; background: #171830ed; color: white; padding: .42rem .72rem; border-radius: 2rem; font-size: .86rem }
 .screen-list { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: .85rem }
@@ -64,6 +80,10 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
 .screen-item[aria-pressed=true] { background: #303047; color: var(--paper); border-color: var(--highlight) }
 .screen-item:hover { background: #282941 }
 .caption { display: grid; grid-template-columns: minmax(6rem,.26fr) 1fr; gap: 1rem; margin: 1.3rem 0 0; align-items: baseline }
+.swipe-hint { display: none }
+@media(pointer:coarse){
+  .swipe-hint { display: block; color: var(--muted); margin-top: .6rem; font-size: .85rem }
+}
 .caption h4 { margin: 0 0 .25rem; font-size: 1.2rem; font-weight: 580 }.caption p { max-width: 78ch }
 .lightbox { box-sizing: border-box; width: min(88rem,96vw); max-height: 96dvh; overflow: auto; border: 1px solid var(--line); border-radius: 1rem; background: #17182b; color: var(--paper); padding: .85rem }
 .lightbox::backdrop { background: #080814e8 }.viewer-bar { padding: .35rem; flex-wrap: wrap }.viewer-bar span { color: var(--muted) }
@@ -84,11 +104,22 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
 @media(prefers-reduced-motion:no-preference){
   html { scroll-behavior: smooth }
   .screen-item,.viewer-button { transition: background-color .18s,border-color .18s }
-  .arrived:not(:focus-within) { animation: arrive .55s cubic-bezier(.22,.61,.36,1) both }
+  .intro { animation: arrive .75s cubic-bezier(.22,.61,.36,1) both }
+  .art { animation: art-enter .9s cubic-bezier(.22,.61,.36,1) both }
+  .orbit-a { animation: orbit-a 4.2s ease-out both }
+  .orbit-b { animation: orbit-b 4.4s ease-out both }
+  .arrived:not(:focus-within) { animation: arrive .75s cubic-bezier(.22,.61,.36,1) both }
+  .image-button img { animation: screen-enter .42s cubic-bezier(.22,.61,.36,1) both }
+  .caption-content { animation: caption-enter .32s ease-out both }
   @keyframes arrive {
-    from { opacity: .66; transform: translateY(20px) }
+    from { opacity: .35; transform: translateY(38px) }
     to { opacity: 1; transform: translateY(0) }
   }
+  @keyframes art-enter { from { opacity: .5; transform: translateY(22px) scale(.95) } }
+  @keyframes orbit-a { from { opacity: 0; transform: translate(-50%,-50%) rotate(-110deg) scale(.72) } }
+  @keyframes orbit-b { from { opacity: 0; transform: translate(-50%,-50%) rotate(105deg) scale(.72) } }
+  @keyframes screen-enter { from { opacity: .48; transform: translateX(3%) scale(1.025) } }
+  @keyframes caption-enter { from { opacity: .55; transform: translateY(7px) } }
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
   .art { perspective: 1150px }
@@ -101,9 +132,10 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffb69a5c 0%,transparent 58%);
+    background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffb69a8f 0%,transparent 58%);
     opacity: 0;
     transition: opacity .28s ease-out;
   }
-  .art:hover::after { opacity: .55 }
+  .art:hover::after { opacity: .67 }
 }
+@media(prefers-reduced-motion:reduce){ .art-sparks { display: none } }
