@@ -2,7 +2,7 @@
 
 [Visitar o portfólio](https://netoosants.github.io/Portif-lio-Neto-Santos/)
 
-Portfólio em React com dois estudos de caso interativos. Explore quatro telas do Transágua SGOC e quatro do Adequa LGPD, com legendas, miniaturas e visualização ampliada. Os links de contato estão no rodapé.
+Portfólio em React com dois estudos de caso interativos. Explore quatro telas do Transágua SGOC e quatro do Adequa LGPD, com seleção de telas, legendas e visualização ampliada. Os links de contato estão no rodapé.
 
 Para executar localmente, baixe o repositório e abra `index.html` no navegador. As bibliotecas e imagens estão incluídas.
 

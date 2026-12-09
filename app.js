@@ -3,7 +3,6 @@ const github = "https://github.com/NetoOsants";
 const projects = [
   {
     id: "transagua", name: "Transágua SGOC", area: "Operações de campo",
-    intro: "Como acompanhar uma obra a partir do que a equipe registra no dia?",
     summary: "O diário de obra conecta a produção em metros, a presença da equipe e o abastecimento ao acompanhamento de cada contrato.",
     screens: [
       ["visao-geral","Visão geral","A operação em uma tela","O painel reúne campo, supervisão e gestão. O estado das obras fica ao lado dos contratos ativos e dos registros diários recebidos."],
@@ -14,7 +13,6 @@ const projects = [
   },
   {
     id: "adequa", name: "Adequa LGPD", area: "Governança de dados",
-    intro: "Como tornar visível o caminho que um dado percorre dentro de um órgão?",
     summary: "O Adequa organiza o cadastro de processos, o mapeamento dos fluxos e o acompanhamento das metas de adequação.",
     screens: [
       ["cadastro","Cadastro","Um inventário que começa pelo processo","O formulário reúne área responsável, titulares, base legal, retenção e compartilhamento. As abas organizam informações de armazenamento, backup e riscos."],
@@ -31,14 +29,11 @@ function Photo({screen, ...props}) {
 function Hero() {
   return h("section", {className:"hero", "aria-labelledby":"nome"},
     h("div",{className:"intro"},
-      h("h1",{id:"nome"},"Neto",h("br"),h("em",null,"Santos")),
-      h("p",{className:"role"},"Estudante de Engenharia de Software"),
-      h("p",{className:"lead"},"Aqui mostro dois projetos em que trabalhei. O Transágua acompanha a rotina das obras, e o Adequa ajuda a organizar processos e fluxos de dados."),
-      h("div",{className:"actions"},h("a",{className:"button",href:"#projetos"},"Explorar projetos"),h("a",{className:"textlink",href:"#sobre"},"Sobre mim"))),
-    h("div",{className:"hero-projects"},
-      projects.map(project=>h("a",{className:"hero-project "+project.id,key:project.id,href:"#"+project.id},
-        h("div",{className:"hero-thumbnail"},h(Photo,{screen:project.screens[project.id==="transagua"?2:1],alt:""})),
-        h("div",null,h("strong",null,project.name),h("span",null,project.area))))));
+      h("h1",{id:"nome"},"Neto ",h("em",null,"Santos")),
+      h("p",{className:"role"},"Estudante de Engenharia de Software")),
+    h("div",{className:"hero-description"},
+      h("p",{className:"lead"},"Dois projetos que mostram meu trabalho com interfaces para acompanhamento de obras e gestão de dados."),
+      h("a",{className:"button",href:"#projetos"},"Ver projetos")));
 }
 function ProjectStage({project}) {
   const stage = React.useRef(null);
@@ -90,14 +85,12 @@ function ProjectStage({project}) {
     h("div",{className:"stage-copy"},
       h("p",{className:"area"},project.area),
       h("h3",{id:project.id+"-titulo"},project.name),
-      h("p",{className:"question"},project.intro),
-      h("div",{className:"stage-actions"},
-        h("a",{className:"project-button",href:"#"+project.id+"-telas"},"Ver telas do projeto"),
-        isWater && h("button",{type:"button",className:"ripple-button",
-          onClick:()=>water.current?.ripple(0.75,0.76,1.15)},"Criar ondas"))));
+      h("p",{className:"summary"},project.summary),
+      isWater && h("button",{type:"button",className:"ripple-button",
+        onClick:()=>water.current?.ripple(0.75,0.76,1.15)},"Criar ondas")));
 }
 
-function CaseStudy({project, nextProject}) {
+function CaseStudy({project}) {
   const [index, setIndex] = React.useState(0);
   const dialog = React.useRef(null);
   const touchStart = React.useRef(null);
@@ -132,29 +125,25 @@ function CaseStudy({project, nextProject}) {
     h(ProjectStage,{project}),
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("div",{className:"gallery-heading"},
-      h("h4",{id:project.id+"-galeria"},"Telas do "+project.name),
-      h("p",{className:"summary"},project.summary)),
+      h("h4",{id:project.id+"-galeria"},"Telas do projeto"),
+      h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
+        project.screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},item[1])))),
     h("div",{className:"exhibit"},
       h("div",{className:"display",onTouchStart:startSwipe,onTouchEnd:endSwipe,
         onTouchCancel:()=>{touchStart.current=null;},
         onPointerDown:event=>{if(event.pointerType==="mouse") swiped.current=false;}},
         h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
-          h(Photo,{key:screen[0],screen,decoding:"async"}),h("span",{className:"expand"},"Ampliar ⤢"))),
-      h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
-        project.screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},
-          h(Photo,{screen:item,alt:"",loading:"lazy"}),h("span",null,item[1]))))),
+          h(Photo,{key:screen[0],screen,decoding:"async",loading:"lazy"}),h("span",{className:"expand"},"Ampliar ⤢")))),
     h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
     h("div",{className:"caption","aria-live":"polite"},
       h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),
       h("div",{key:screen[0],className:"caption-content"},h("h5",null,screen[2]),h("p",null,screen[3])))),
-    nextProject && h("a",{className:"next-project",href:"#"+nextProject.id},
-      h("span",null,"Próximo estudo"),h("strong",null,nextProject.name)),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,
       onKeyDown:event=>{if(event.key==="ArrowLeft"){event.preventDefault();advance(-1)} if(event.key==="ArrowRight"){event.preventDefault();advance(1)}}},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),h("button",{className:"viewer-button",onClick:()=>dialog.current.close()},"Fechar")),
       h("div",{className:"zoom-image"},h(Photo,{screen,loading:"lazy"})),
       h("div",{className:"viewer-bar"},h("button",{className:"viewer-button",onClick:()=>advance(-1)},"Anterior"),
-        h("span",{"aria-live":"polite"},(index+1)+" / 4 · "+screen[1]),h("button",{className:"viewer-button",onClick:()=>advance(1)},"Próxima"))));
+        h("span",{"aria-live":"polite"},(index+1)+" / "+project.screens.length+" · "+screen[1]),h("button",{className:"viewer-button",onClick:()=>advance(1)},"Próxima"))));
 }
 
 function Contact() {
@@ -181,7 +170,7 @@ function App() {
       }
     }, {threshold: 0.16});
 
-    main.current.querySelectorAll(".gallery-heading, .exhibit").forEach(element => observer.observe(element));
+    main.current.querySelectorAll(".exhibit").forEach(element => observer.observe(element));
     const anchor = requestAnimationFrame(() => {
       const target = document.getElementById(window.location.hash.slice(1));
       target?.scrollIntoView({behavior:"instant"});
@@ -199,9 +188,11 @@ function App() {
     h("main",{ref:main},h(Hero),
       h("section",{id:"projetos","aria-labelledby":"estudos"},
         h("div",{className:"study-nav"},h("h2",{id:"estudos"},"Estudos de caso"),h("nav",{"aria-label":"Ir para um estudo de caso"},
-          projects.map(p=>h("a",{key:p.id,href:"#"+p.id},p.name)))),
-        projects.map((project,index)=>h(CaseStudy,{key:project.id,project,nextProject:projects[index+1]})))),
-    h("section",{id:"sobre",className:"about"},h("h2",null,"Sobre"),h("p",null,"Sou estudante de Engenharia de Software. Gosto de trabalhar nas duas pontas de um sistema, da lógica que organiza os dados à interface de quem vai usá-los."),
-      h("div",null,h("span",{className:"kicker"},"Tecnologias"),h("p",null,"Python · React · HTML · CSS")),h("a",{className:"textlink",href:"#contato"},"Fale comigo")), h(Contact));
+          projects.map(project=>h("a",{className:project.id,key:project.id,href:"#"+project.id},project.name)))),
+        h("div",{className:"study-list"},projects.map(project=>h(CaseStudy,{key:project.id,project}))))),
+    h("div",{className:"site-end"},
+      h("section",{id:"sobre",className:"about","aria-labelledby":"sobre-titulo"},h("h2",{id:"sobre-titulo"},"Sobre"),h("p",null,"Sou estudante de Engenharia de Software. Gosto de trabalhar nas duas pontas de um sistema, da lógica que organiza os dados à interface de quem vai usá-los."),
+        h("p",{className:"skills"},"Python · React · HTML · CSS")),
+      h(Contact)));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(h(App));
