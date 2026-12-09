@@ -1,3 +1,5 @@
+import React, {createElement as h} from 'react';
+import {Link} from 'react-router-dom';
 const highlights = [
   ["Formação","CEUMA","Engenharia de Software"],
   ["Experiência","2 projetos","Desenvolvidos para empresas"],
@@ -20,16 +22,16 @@ const tools = [
   ["React","react"]
 ];
 
-function About() {
+export default function About() {
   return h(React.Fragment,null,
     h("a",{className:"skip",href:"#perfil"},"Pular para o conteúdo"),
-    h(SiteHeader,{profile:true}),
+
     h("main",{id:"perfil"},
       h("section",{className:"profile-intro","aria-labelledby":"perfil-titulo"},
         h("div",null,
           h("h1",{id:"perfil-titulo"},"Sobre ",h("em",null,"mim")),
           h("p",{className:"profile-lead"},"Sou Neto Santos, estudante de Engenharia de Software na Universidade CEUMA. Gosto de entender como as pessoas trabalham e usar isso para desenhar interfaces que façam sentido na prática."),
-          h("a",{className:"profile-link",href:"./index.html#projetos"},"Conhecer meus projetos")),
+          h(Link,{className:"profile-link",to:"/#projetos"},"Conhecer meus projetos")),
         h("dl",{className:"profile-highlights"},highlights.map(([label,value,detail])=>
           h("div",{key:label},
             h("dt",null,label),
@@ -41,11 +43,9 @@ function About() {
       h("section",{className:"profile-section","aria-labelledby":"tecnologias"},
         h("h2",{id:"tecnologias"},"Tecnologias e ferramentas"),
         h("ul",{className:"tool-list"},tools.map(([label,icon])=>
-          h("li",{key:icon},h("img",{src:"./icones/"+icon+".svg",alt:"",width:36,height:36}),h("span",null,label))))),
+          h("li",{key:icon},h("img",{src:"/icones/"+icon+".svg",alt:"",width:36,height:36}),h("span",null,label))))),
       h("section",{className:"profile-goal","aria-labelledby":"objetivo"},
         h("h2",{id:"objetivo"},"Objetivo profissional"),
-        h("p",null,"Meu sonho é trabalhar com cibersegurança. Quero aprender a proteger sistemas e dados e aplicar esse conhecimento desde o desenvolvimento de um projeto."))),
-    h(Contact));
+        h("p",null,"Meu sonho é trabalhar com cibersegurança. Quero aprender a proteger sistemas e dados e aplicar esse conhecimento desde o desenvolvimento de um projeto."))));
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(h(About));

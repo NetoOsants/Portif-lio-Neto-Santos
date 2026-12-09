@@ -1,72 +1,61 @@
-# Portfólio em React — Neto Santos
+# Neto Santos · Portfólio em React
 
-[Visitar o portfólio](https://netoosants.github.io/Portif-lio-Neto-Santos/)
+[Visitar o portfólio na Vercel](https://portfolio-neto-santos.vercel.app/)
 
-Portfólio em React com dois estudos de caso interativos. Explore quatro telas do Transágua SGOC e quatro do Adequa LGPD, com seleção de telas, legendas e visualização ampliada. Os links de contato estão no rodapé.
+Estudo Engenharia de Software na Universidade CEUMA. Este portfólio apresenta dois projetos para empresas. No Transágua SGOC, o visitante acompanha uma obra do painel até o diário de campo. No Adequa LGPD, explora o cadastro de processos, o fluxo de dados e as metas de adequação. Cada galeria reúne quatro capturas reais com legendas, ampliação e navegação por toque.
 
-Para executar localmente, baixe o repositório e abra `index.html` no navegador. As bibliotecas e imagens estão incluídas.
+## Páginas e escopo
 
-A página [Sobre mim](https://netoosants.github.io/Portif-lio-Neto-Santos/sobre.html) reúne formação, habilidades, ferramentas e objetivo profissional. Os ícones de tecnologias são do [Devicon](https://github.com/devicons/devicon), com a licença na pasta `icones`.
+- [Projetos](https://portfolio-neto-santos.vercel.app/) reúne os estudos de caso e as galerias.
+- [Sobre mim](https://portfolio-neto-santos.vercel.app/sobre) apresenta minha formação, habilidades, ferramentas e objetivo profissional.
+- [GitHub](https://portfolio-neto-santos.vercel.app/github) consulta meus seis repositórios públicos atualizados mais recentemente. O visitante pode abrir cada repositório, acessar o perfil e repetir a consulta em caso de falha.
 
-## Protótipo original
+## O site em duas telas
 
-> Protótipo de portfólio pessoal desenvolvido para o entregável da Trilha Front-end | Design de Experiência.
+![Página de projetos no desktop](docs/desktop.jpg)
 
-## Sobre o projeto
+<img src="docs/mobile.jpg" width="280" alt="Página de projetos no celular, com navegação em duas linhas">
 
-Este repositório reúne o protótipo do meu portfólio pessoal. Ele foi pensado para apresentar minha trajetória como estudante de Engenharia da Software, minhas habilidades em desenvolvimento e projetos que construí do banco de dados à interface.
+## Como executar
 
-Atualmente, tenho 19 anos e curso o 2º período de Engenharia de Software. Tenho interesse em desenvolver sistemas úteis, unindo lógica de back-end e interfaces claras para as pessoas que vão utilizá-las.
+Com Node.js 22 e pnpm instalados, execute na raiz do repositório.
 
-## Protótipo no Figma
+~~~sh
+pnpm install --frozen-lockfile
+pnpm dev
+~~~
 
-[Abrir o protótipo no Figma](https://venue-good-56204882.figma.site/)
+Abra o endereço local que o Vite indicar. Para conferir o código e servir o build de produção localmente, execute os comandos abaixo. O build fica em dist.
 
-## Estrutura do portfólio
+~~~sh
+pnpm run lint
+npm run build
+pnpm preview
+~~~
 
-- **Página inicial:** apresentação, resumo profissional, projetos em destaque e seção “Sobre mim”.
-- **Projetos:** cards com acesso às páginas individuais de cada projeto.
-- **Página individual:** contexto, tecnologias, desafio e funcionalidades de cada solução.
-- **Stacks / habilidades:** tecnologias que utilizo e áreas que estou desenvolvendo.
+## Como o código funciona
 
-## Projetos apresentados
-
-###  Transágua SGOC — Sistema de Gestão Operacional de Campo
-
-Sistema criado para apoiar a operação de campo da Transágua por meio de três linhas de acesso hierárquico: campo, supervisão e gestão. A solução centraliza o acompanhamento das obras, registros diários, equipes, contratos, ocorrências e consumo de combustível.
-
-### Adequa LGPD - Sistema de Gestão Operacional
-
-Sistema criado para apoiar e organizar os dados dos cidadãos maranhenses 
-
-Principais funcionalidades apresentadas no protótipo:
-
-- dashboard gerencial com visão consolidada;
-- controle de RDOs, equipes e contratos ativos;
-- acompanhamento de logística e combustível;
-- alertas para ocorrências críticas;
-- relatórios de produtividade por contrato.
-
-
-## Habilidades
-
-| Tecnologia | Aplicação atual |
+| Diretório | Responsabilidade |
 | --- | --- |
-| Python | APIs, automação, |
-|  interfaces dinâmicas, DOM e integração com APIs |
-| HTML | estruturação semântica de páginas web |
-| CSS | layout responsivo, estilização e interfaces |
+| src/pages | Projetos, perfil e repositórios. Cada página compõe o conteúdo de uma rota. |
+| src/components | Layout com cabeçalho, Outlet e rodapé. Button, Card e CaseStudy são reutilizados. |
+| src/services | api.js faz o fetch na API pública do GitHub e verifica o status HTTP. |
+| src/hooks | useRepositories controla carregamento, sucesso, falha e nova tentativa. Cancela a requisição quando a página é desmontada. |
+| src/contexts | ThemeContext compartilha o tema. O provedor lê a preferência inicial e salva alterações em localStorage. |
+| public | Capturas WebP e ícones das tecnologias, com a licença do Devicon. |
 
+React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. O CSS do projeto cuida da identidade visual e da animação do Adequa. No Transágua, Canvas 2D desenha a água e reage ao ponteiro. As animações respeitam a preferência de movimento reduzido.
 
+A consulta é feita pelo navegador em [api.github.com/users/NetoOsants/repos](https://api.github.com/users/NetoOsants/repos?sort=updated&per_page=6). O acesso é público e sujeito ao limite de requisições do GitHub.
 
-## Prints das telas
+## Publicação e verificação
 
-Os prints utilizados na entrega estão na pasta [`prints`](prints/):
+A Vercel serve o build do Vite. A regra em vercel.json entrega index.html quando alguém abre uma rota diretamente. A partir daí o React Router renderiza a página correspondente. Em produção, foram verificados o acesso direto, a navegação pelo menu, a galeria com ampliação, a API e a persistência do tema após recarregar. As verificações incluíram larguras de 320, 390 e 1440 pixels.
 
-- `pagina inicial.png` — página inicial;
-- `Pagina Transágua.png` — página individual do Transágua SGOC;
-- `habilidades.png` — página de stacks e habilidades.
+## Reflexão da semana 14
 
----
+Separar páginas, componentes e serviços me permite mudar uma parte do projeto sabendo onde procurar e quem depende dela. Por exemplo, se o endereço da API mudar, ajusto o serviço. Se a aparência de todos os cartões precisar mudar, ajusto Card. A página GitHub continua responsável por decidir o que mostrar enquanto os dados carregam ou quando ocorre uma falha. Essa divisão ganha importância à medida que mais páginas passam a usar os mesmos recursos.
 
-Desenvolvido por **Neto Santos**.
+## Reflexão das semanas 15 e 16
+
+Publicar o portfólio permite que outra pessoa use o que desenvolvi no próprio celular e avalie a navegação, a leitura e as interações. Documentar explica as escolhas que a interface sozinha não revela. O README costuma ser o primeiro contato de um recrutador com o repositório porque aparece na página inicial. Ali ele encontra o problema que resolvi, exemplos visuais e o link para experimentar o resultado. Quem quiser avaliar o código também consegue executar a mesma aplicação localmente.

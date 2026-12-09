@@ -1,3 +1,5 @@
+@tailwind components;
+@tailwind utilities;
 :root {
   color-scheme: dark;
   --ink: #111228;
@@ -285,3 +287,13 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 Georgia,serif; letter-spacing: -
 @media(prefers-reduced-motion:reduce) {
   .ripple-button { display: none }
 }
+.theme-button,.repo-card {color:var(--paper);background:var(--surface);border-color:var(--line)}
+.repo-page {padding:clamp(3rem,7vw,6rem) 0;min-height:65vh}
+.repo-page h1 {font:clamp(3rem,7vw,6rem) Georgia,serif;margin-bottom:1rem}
+.repo-card {overflow-wrap:anywhere}.repo-card h2 {font-size:1.25rem}.repo-card a:hover {text-decoration:underline}
+:root[data-theme=claro] {color-scheme:light;--ink:#faf6f3;--paper:#1e2033;--muted:#50536a;--accent:#973d28;--line:#bdb8c5;--surface:white}
+[data-theme=claro] .button {color:white;background:#973d28}
+[data-theme=claro] .stage-copy {color:#faf6f3}
+[data-theme=claro] .screen-item[aria-pressed=true],[data-theme=claro] .screen-item:hover,[data-theme=claro] .study-nav a:hover,[data-theme=claro] .lightbox {color:#fff}
+[data-theme=claro] .counter,[data-theme=claro] .profile-link:hover {color:var(--accent)}
+@media(max-width:600px){header{flex-wrap:wrap;gap:.3rem}header nav{order:3;width:100%;justify-content:space-between}header .theme-button{font-size:.86rem}}

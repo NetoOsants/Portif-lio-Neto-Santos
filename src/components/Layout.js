@@ -1,0 +1,20 @@
+import {createElement as h,Fragment,useContext,useEffect} from 'react';
+import {NavLink,Outlet,useLocation} from 'react-router-dom';
+import {ThemeContext} from '../contexts/ThemeContext';
+import Button from './Button';
+import Contact from './Contact';
+export default function Layout() {
+  const {theme,toggleTheme} = useContext(ThemeContext);
+  const {pathname} = useLocation();
+  useEffect(() => {
+    document.title = ({'/':'Projetos','/sobre':'Sobre mim','/github':'No GitHub'}[pathname] || 'Portfólio') + ' | Neto Santos';
+    if (!location.hash) window.scrollTo(0,0);
+  },[pathname]);
+  return h(Fragment,null,
+    h('header',null,h(NavLink,{to:'/',className:'monogram','aria-label':'Neto Santos, início'},'NS'),
+      h('nav',{'aria-label':'Principal'},
+        h(NavLink,{to:'/',end:true},'Projetos'),h(NavLink,{to:'/sobre'},'Sobre mim'),
+        h(NavLink,{to:'/github'},'GitHub'),h('a',{href:'#contato'},'Contato')),
+      h(Button,{onClick:toggleTheme,'aria-pressed':theme==='claro'},'Tema claro')),
+    h(Outlet),h(Contact));
+}

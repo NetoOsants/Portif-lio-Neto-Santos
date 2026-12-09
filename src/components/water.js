@@ -1,4 +1,4 @@
-function createWaterSurface(canvas) {
+export function createWaterSurface(canvas) {
   const context = canvas.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0;
