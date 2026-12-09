@@ -29,70 +29,17 @@ function Photo({screen, ...props}) {
   return h("img", {src:"./telas/" + screen[0] + ".webp", alt:screen[2], ...props});
 }
 function Hero() {
-  const lastSpark = React.useRef(0);
-
-  function throwSparks(event, count) {
-    const art = event.currentTarget;
-    const bounds = art.getBoundingClientRect();
-    const layer = art.querySelector(".art-sparks");
-
-    for (let i = 0; i < count; i++) {
-      const spark = document.createElement("span");
-      const angle = (i / count + Math.random() * 0.35) * Math.PI * 2;
-      const distance = count === 1 ? 18 : 45 + Math.random() * 90;
-      const x = Math.cos(angle) * distance;
-      const y = Math.sin(angle) * distance;
-      spark.className = "spark";
-      spark.style.left = event.clientX - bounds.left + "px";
-      spark.style.top = event.clientY - bounds.top + "px";
-      spark.style.setProperty("--spark-color", i % 2 ? "#b3aaff" : "#ffb38d");
-      layer.append(spark);
-      const movement = spark.animate([
-        { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
-        { opacity: 0, transform: "translate(" + x + "px, " + y + "px) scale(.18)" }
-      ], { duration: count === 1 ? 490 : 720, easing: "ease-out" });
-      movement.finished.then(() => spark.remove(), () => spark.remove());
-    }
-  }
-
-  function moveArt(event) {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const art = event.currentTarget;
-    const bounds = art.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    art.style.setProperty("--turn-x", (0.5 - y) * 18 + "deg");
-    art.style.setProperty("--turn-y", (x - 0.5) * 21 + "deg");
-    art.style.setProperty("--light-x", x * 100 + "%");
-    art.style.setProperty("--light-y", y * 100 + "%");
-    if (event.timeStamp - lastSpark.current >= 24) {
-      throwSparks(event, 1);
-      lastSpark.current = event.timeStamp;
-    }
-  }
-  function tapArt(event) {
-    if (event.button !== 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    throwSparks(event, 12);
-  }
-  function resetArt(event) {
-    const art = event.currentTarget;
-    for (const property of ["--turn-x", "--turn-y", "--light-x", "--light-y"]) {
-      art.style.removeProperty(property);
-    }
-  }
   return h("section", {className:"hero", "aria-labelledby":"nome"},
     h("div",{className:"intro"},
-      h("h1",{id:"nome"},"Neto",h("br"),h("em",null,"Santos.")),
+      h("h1",{id:"nome"},"Neto",h("br"),h("em",null,"Santos")),
       h("p",{className:"role"},"Estudante de Engenharia de Software"),
-      h("p",{className:"lead"},"Projeto sistemas para quem está em campo e para quem precisa dar sentido aos dados. Aqui estão duas formas de transformar rotinas de trabalho em interfaces."),
+      h("p",{className:"lead"},"Aqui mostro dois projetos em que trabalhei. O Transágua acompanha a rotina das obras, e o Adequa ajuda a organizar processos e fluxos de dados."),
       h("div",{className:"actions"},h("a",{className:"button",href:"#projetos"},"Explorar projetos"),h("a",{className:"textlink",href:"#sobre"},"Sobre mim"))),
-    h("div",{className:"art",onPointerMove:moveArt,onPointerLeave:resetArt,onPointerDown:tapArt},
-      h("img",{src:"./orbita.jpg",alt:"",fetchPriority:"high"}),
-      h("div",{className:"orbit orbit-a","aria-hidden":true}),
-      h("div",{className:"orbit orbit-b","aria-hidden":true}),
-      h("div",{className:"art-sparks","aria-hidden":true})));
+    h("div",{className:"hero-projects"},
+      projects.map(project=>h("a",{className:"hero-project "+project.id,key:project.id,href:"#"+project.id},
+        h("div",{className:"hero-thumbnail"},h(Photo,{screen:project.screens[project.id==="transagua"?2:1],alt:""})),
+        h("div",null,h("strong",null,project.name),h("span",null,project.area))))));
 }
-
 function ProjectStage({project}) {
   const stage = React.useRef(null);
   const canvas = React.useRef(null);
@@ -134,7 +81,7 @@ function ProjectStage({project}) {
       ? h("div", {className:"stage-art water-art", "aria-hidden":true,
           onPointerDown:rippleAtPointer,
           onPointerMove:event=>{if(event.pointerType==="mouse") rippleAtPointer(event);}},
-          h("img",{className:"water-image",src:"./agua.webp",alt:"",loading:"lazy"}),
+          h("div",{className:"water-bands"},h("i"),h("i"),h("i"),h("i"),h("i")),
           h("canvas",{className:"water-canvas",ref:canvas}))
       : h("div",{className:"stage-art data-art","aria-hidden":true},
           h("div",{className:"flow-traces"},h("i"),h("i"),h("i")),
@@ -147,7 +94,7 @@ function ProjectStage({project}) {
       h("div",{className:"stage-actions"},
         h("a",{className:"project-button",href:"#"+project.id+"-telas"},"Ver telas do projeto"),
         isWater && h("button",{type:"button",className:"ripple-button",
-          onClick:()=>water.current?.ripple(0.75,0.63,1.15)},"Criar ondas"))));
+          onClick:()=>water.current?.ripple(0.75,0.76,1.15)},"Criar ondas"))));
 }
 
 function CaseStudy({project, nextProject}) {

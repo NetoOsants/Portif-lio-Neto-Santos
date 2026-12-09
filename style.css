@@ -36,24 +36,19 @@ p { line-height: 1.55 }
 .button { display: inline-block; border-radius: 2rem; background: var(--accent); color: #231625; padding: .8rem 1.4rem; font-weight: 650 }
 .button:hover { background: #ffc3af }
 .textlink { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .32em }
-.art { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.5rem; background: #171936; aspect-ratio: 1.45 }
-.art img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none }
-.orbit, .art-sparks { position: absolute; pointer-events: none }
-.orbit {
-  top: 50%; left: 50%; width: 90%; height: 51%; border-radius: 50%;
-  border: 1px solid #fcae9877; box-shadow: inset 0 0 12px #ff8a6029, 0 0 18px #ff8a6029;
-  transform: translate(-50%,-50%) rotate(-22deg);
+.hero-projects { display: grid; gap: .8rem }
+.hero-project {
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: clamp(.65rem,2vw,1.4rem);
+  align-items: center; padding: .7rem .95rem .7rem .7rem; border: 1px solid var(--line); border-radius: .8rem;
+  background: #18192e; color: var(--paper);
 }
-.orbit-b {
-  width: 93%; height: 48%; border-color: #b0a2ff77;
-  box-shadow: inset 0 0 14px #9b87ff39, 0 0 16px #9b87ff39;
-  transform: translate(-50%,-50%) rotate(24deg);
-}
-.art-sparks { inset: 0; z-index: 2 }
-.spark {
-  position: absolute; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--spark-color); box-shadow: 0 0 8px 2px var(--spark-color);
-}
+.hero-project:hover,.hero-project:focus-visible { border-color: var(--highlight) }
+.hero-project.transagua { --highlight: #9cf4f5 }
+.hero-project.adequa { --highlight: #d1b8ff }
+.hero-thumbnail { background: #19273a; border-radius: .45rem; overflow: hidden; aspect-ratio: 1.75 }
+.hero-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top }
+.hero-project strong { display: block; color: var(--highlight); font-size: clamp(1rem,1.8vw,1.42rem); line-height: 1.2 }
+.hero-project span { display: block; margin-top: .35rem; color: var(--muted); font-size: .88rem }
 #projetos, .about, .contact { border-top: 1px solid var(--line); padding: clamp(2rem,4vw,4rem) 0 }
 h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.065em; line-height: 1.05 }
 .study-nav, .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
@@ -70,9 +65,23 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
   background: #091e31;
 }
 .adequa .project-stage { background: #1b1633; border-color: #7760ac75 }
-.stage-art, .water-image, .water-canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.stage-art, .water-canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .stage-art { overflow: hidden; z-index: -1 }
-.water-image { object-fit: cover; object-position: 80% 50% }
+.water-art { background: radial-gradient(ellipse at 78% 85%,#1b63746e,transparent 64%),#091e31 }
+.water-bands {
+  position: absolute; top: 2%; left: 37%; width: 76%; height: 142%;
+  transform: rotate(-18deg); opacity: .85;
+}
+.water-bands i {
+  position: absolute; inset: var(--band) 0 0 0;
+  border-top: 1px solid #90e5ea80; border-radius: 52% 48% 0 0 / 68% 32% 0 0;
+  background: linear-gradient(155deg,#45b9c416 18%,#1234495c 85%);
+}
+.water-bands i:nth-child(1) { --band: 0% }
+.water-bands i:nth-child(2) { --band: 9% }
+.water-bands i:nth-child(3) { --band: 19% }
+.water-bands i:nth-child(4) { --band: 30% }
+.water-bands i:nth-child(5) { --band: 42% }
 .water-canvas { pointer-events: none }
 .stage-art::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -159,13 +168,14 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
   .about { grid-template-columns: 1fr 2fr }
 }
 @media(max-width:600px){
-  #root { width: 90% } header nav { gap: 1rem }.hero,.caption,.about,.contact { grid-template-columns: 1fr }.hero { gap: 1.5rem }.art { aspect-ratio: 2.25 }
+  #root { width: 90% } header nav { gap: 1rem }.hero,.caption,.about,.contact { grid-template-columns: 1fr }.hero { gap: 1.5rem }
+  .hero-project strong { font-size: 1rem }.hero-project span { font-size: .8rem }
   .project-stage { align-items: start; min-height: 27rem }
   .stage-copy { width: 100%; padding: 1.5rem 1.25rem }
   .stage-copy h3 { font-size: clamp(3rem,12vw,4.6rem); text-wrap: initial }
   .stage-actions { margin-top: 1.15rem }
   .project-button,.ripple-button { padding-inline: .7rem; font-size: .85rem }
-  .water-image { object-position: 75% 55% }
+  .water-bands { top: 35%; left: -5%; width: 138%; height: 90% }
   .stage-art::after { background: linear-gradient(180deg,#06182afc 3%,#06182aea 32%,#06182a3e 70%,transparent 95%) }
   .data-art::after { background: linear-gradient(180deg,#17152e 7%,#17152eaa 42%,transparent 76%) }
   .flow-traces,.flow-nodes { top: 60%; bottom: 7%; width: 66% }
@@ -176,15 +186,13 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
 }
 @media(prefers-reduced-motion:no-preference){
   html { scroll-behavior: smooth }
-  .screen-item,.viewer-button { transition: background-color .18s,border-color .18s }
+  .screen-item,.viewer-button,.hero-project { transition: background-color .18s,border-color .18s }
   .intro { animation: arrive .75s cubic-bezier(.22,.61,.36,1) both }
-  .art { animation: art-enter .9s cubic-bezier(.22,.61,.36,1) both }
-  .orbit-a { animation: orbit-a 4.2s ease-out both }
-  .orbit-b { animation: orbit-b 4.4s ease-out both }
+  .hero-projects { animation: arrive .77s .09s cubic-bezier(.22,.61,.36,1) both }
   .arrived:not(:focus-within) { animation: arrive .75s cubic-bezier(.22,.61,.36,1) both }
   .image-button img { animation: screen-enter .42s cubic-bezier(.22,.61,.36,1) both }
   .caption-content { animation: caption-enter .32s ease-out both }
-  .stage-in-view .water-image { animation: tide-arrival 2.15s cubic-bezier(.15,.7,.2,1) both }
+  .stage-in-view .water-bands { animation: tide-arrival 2.15s cubic-bezier(.15,.7,.2,1) both }
   .stage-in-view .stage-copy > * { animation: arrive .78s cubic-bezier(.22,.61,.36,1) both }
   .stage-in-view .stage-copy h3 { animation-delay: .08s }
   .stage-in-view .question { animation-delay: .14s }
@@ -196,31 +204,14 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
     from { opacity: .35; transform: translateY(38px) }
     to { opacity: 1; transform: translateY(0) }
   }
-  @keyframes art-enter { from { opacity: .5; transform: translateY(22px) scale(.95) } }
-  @keyframes orbit-a { from { opacity: 0; transform: translate(-50%,-50%) rotate(-110deg) scale(.72) } }
-  @keyframes orbit-b { from { opacity: 0; transform: translate(-50%,-50%) rotate(105deg) scale(.72) } }
   @keyframes screen-enter { from { opacity: .48; transform: translateX(3%) scale(1.025) } }
   @keyframes caption-enter { from { opacity: .55; transform: translateY(7px) } }
-  @keyframes tide-arrival { from { transform: translate(12%,6%) scale(1.26); filter: brightness(.5) } }
+  @keyframes tide-arrival {
+    from { transform: translate(30%,28%) rotate(2deg); opacity: .1 }
+    55% { opacity: 1 }
+  }
   @keyframes connect { from { transform: scaleX(.07); opacity: .15 } }
   @keyframes data-pulse { from { left: 1%; opacity: .15 } 75% { left: 93%; opacity: 1 } to { left: 6% } }
   @keyframes node-arrival { from { transform: translateX(1rem) scale(.86); opacity: .27 } 60% { box-shadow: inset 0 0 28px #c792ff84, 0 0 18px #b46aff5e } }
 }
-@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
-  .art { perspective: 1150px }
-  .art img {
-    transform: rotateX(var(--turn-x,0deg)) rotateY(var(--turn-y,0deg)) scale(1.08);
-    transition: transform .25s ease-out;
-  }
-  .art::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffb69a8f 0%,transparent 58%);
-    opacity: 0;
-    transition: opacity .28s ease-out;
-  }
-  .art:hover::after { opacity: .67 }
-}
-@media(prefers-reduced-motion:reduce){ .art-sparks,.ripple-button { display: none } }
+@media(prefers-reduced-motion:reduce){ .ripple-button { display: none } }
