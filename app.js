@@ -93,7 +93,64 @@ function Hero() {
       h("div",{className:"art-sparks","aria-hidden":true})));
 }
 
-function CaseStudy({project}) {
+function ProjectStage({project}) {
+  const stage = React.useRef(null);
+  const canvas = React.useRef(null);
+  const water = React.useRef(null);
+  const isWater = project.id === "transagua";
+
+  React.useEffect(() => {
+    const element = stage.current;
+    const surface = canvas.current ? createWaterSurface(canvas.current) : null;
+    water.current = surface;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.27 && !element.classList.contains("stage-in-view")) {
+        element.classList.add("stage-in-view");
+        surface?.enter();
+      } else if (!entry.isIntersecting) {
+        element.classList.remove("stage-in-view");
+        surface?.stop();
+      }
+    }, { threshold: [0, 0.27] });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      surface?.destroy();
+      water.current = null;
+    };
+  }, []);
+
+  function rippleAtPointer(event) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    water.current?.ripple(
+      (event.clientX - bounds.left) / bounds.width,
+      (event.clientY - bounds.top) / bounds.height,
+      event.type === "pointerdown" ? 1.15 : 0.52
+    );
+  }
+
+  return h("div", {ref:stage, className:"project-stage"},
+    isWater
+      ? h("div", {className:"stage-art water-art", "aria-hidden":true,
+          onPointerDown:rippleAtPointer,
+          onPointerMove:event=>{if(event.pointerType==="mouse") rippleAtPointer(event);}},
+          h("img",{className:"water-image",src:"./agua.webp",alt:"",loading:"lazy"}),
+          h("canvas",{className:"water-canvas",ref:canvas}))
+      : h("div",{className:"stage-art data-art","aria-hidden":true},
+          h("div",{className:"flow-traces"},h("i"),h("i"),h("i")),
+          h("div",{className:"flow-nodes"},Array.from({length:6},(_,index)=>
+            h("i",{key:index,style:{"--node":index}})))),
+    h("div",{className:"stage-copy"},
+      h("p",{className:"area"},project.area),
+      h("h3",{id:project.id+"-titulo"},project.name),
+      h("p",{className:"question"},project.intro),
+      h("div",{className:"stage-actions"},
+        h("a",{className:"project-button",href:"#"+project.id+"-telas"},"Ver telas do projeto"),
+        isWater && h("button",{type:"button",className:"ripple-button",
+          onClick:()=>water.current?.ripple(0.75,0.63,1.15)},"Criar ondas"))));
+}
+
+function CaseStudy({project, nextProject}) {
   const [index, setIndex] = React.useState(0);
   const dialog = React.useRef(null);
   const touchStart = React.useRef(null);
@@ -124,10 +181,12 @@ function CaseStudy({project}) {
     }
     dialog.current.showModal();
   }
-  return h("article", {className:"study " + project.id, id:project.id},
-    h("div", {className:"case-head"},
-      h("div",null,h("p",{className:"area"},project.area),h("h3",null,project.name)),
-      h("div",null,h("p",{className:"question"},project.intro),h("p",{className:"summary"},project.summary))),
+  return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
+    h(ProjectStage,{project}),
+    h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
+    h("div",{className:"gallery-heading"},
+      h("h4",{id:project.id+"-galeria"},"Telas do "+project.name),
+      h("p",{className:"summary"},project.summary)),
     h("div",{className:"exhibit"},
       h("div",{className:"display",onTouchStart:startSwipe,onTouchEnd:endSwipe,
         onTouchCancel:()=>{touchStart.current=null;},
@@ -140,7 +199,9 @@ function CaseStudy({project}) {
     h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
     h("div",{className:"caption","aria-live":"polite"},
       h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),
-      h("div",{key:screen[0],className:"caption-content"},h("h4",null,screen[2]),h("p",null,screen[3]))),
+      h("div",{key:screen[0],className:"caption-content"},h("h5",null,screen[2]),h("p",null,screen[3])))),
+    nextProject && h("a",{className:"next-project",href:"#"+nextProject.id},
+      h("span",null,"Próximo estudo"),h("strong",null,nextProject.name)),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,
       onKeyDown:event=>{if(event.key==="ArrowLeft"){event.preventDefault();advance(-1)} if(event.key==="ArrowRight"){event.preventDefault();advance(1)}}},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),h("button",{className:"viewer-button",onClick:()=>dialog.current.close()},"Fechar")),
@@ -173,8 +234,15 @@ function App() {
       }
     }, {threshold: 0.16});
 
-    main.current.querySelectorAll(".case-head, .exhibit").forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    main.current.querySelectorAll(".gallery-heading, .exhibit").forEach(element => observer.observe(element));
+    const anchor = requestAnimationFrame(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      target?.scrollIntoView({behavior:"instant"});
+    });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(anchor);
+    };
   }, []);
 
   return h(React.Fragment,null,
@@ -185,7 +253,7 @@ function App() {
       h("section",{id:"projetos","aria-labelledby":"estudos"},
         h("div",{className:"study-nav"},h("h2",{id:"estudos"},"Estudos de caso"),h("nav",{"aria-label":"Ir para um estudo de caso"},
           projects.map(p=>h("a",{key:p.id,href:"#"+p.id},p.name)))),
-        projects.map(p=>h(CaseStudy,{key:p.id,project:p})))),
+        projects.map((project,index)=>h(CaseStudy,{key:project.id,project,nextProject:projects[index+1]})))),
     h("section",{id:"sobre",className:"about"},h("h2",null,"Sobre"),h("p",null,"Sou estudante de Engenharia de Software. Gosto de trabalhar nas duas pontas de um sistema, da lógica que organiza os dados à interface de quem vai usá-los."),
       h("div",null,h("span",{className:"kicker"},"Tecnologias"),h("p",null,"Python · React · HTML · CSS")),h("a",{className:"textlink",href:"#contato"},"Fale comigo")), h(Contact));
 }
