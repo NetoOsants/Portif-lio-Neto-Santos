@@ -29,12 +29,22 @@ function Photo({screen, ...props}) {
   return h("img", {src:"./telas/" + screen[0] + ".webp", alt:screen[2], ...props});
 }
 function Hero() {
-  const art = React.useRef(null);
   function moveArt(event) {
     if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    art.current.style.setProperty("--x", ((event.clientX - bounds.left) / bounds.width - .5) * 14 + "px");
-    art.current.style.setProperty("--y", ((event.clientY - bounds.top) / bounds.height - .5) * 14 + "px");
+    const art = event.currentTarget;
+    const bounds = art.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    art.style.setProperty("--turn-x", (0.5 - y) * 7 + "deg");
+    art.style.setProperty("--turn-y", (x - 0.5) * 8 + "deg");
+    art.style.setProperty("--light-x", x * 100 + "%");
+    art.style.setProperty("--light-y", y * 100 + "%");
+  }
+  function resetArt(event) {
+    const art = event.currentTarget;
+    for (const property of ["--turn-x", "--turn-y", "--light-x", "--light-y"]) {
+      art.style.removeProperty(property);
+    }
   }
   return h("section", {className:"hero", "aria-labelledby":"nome"},
     h("div",{className:"intro"},
@@ -42,7 +52,7 @@ function Hero() {
       h("p",{className:"role"},"Estudante de Engenharia de Software"),
       h("p",{className:"lead"},"Projeto sistemas para quem está em campo e para quem precisa dar sentido aos dados. Aqui estão duas formas de transformar rotinas de trabalho em interfaces."),
       h("div",{className:"actions"},h("a",{className:"button",href:"#projetos"},"Explorar projetos"),h("a",{className:"textlink",href:"#sobre"},"Sobre mim"))),
-    h("div",{className:"art",ref:art,onPointerMove:moveArt,onPointerLeave:()=>{art.current.style.removeProperty("--x");art.current.style.removeProperty("--y");}},
+    h("div",{className:"art",onPointerMove:moveArt,onPointerLeave:resetArt},
       h("img",{src:"./orbita.jpg",alt:"",fetchPriority:"high"})));
 }
 
@@ -88,11 +98,26 @@ function Contact() {
 }
 
 function App() {
+  const main = React.useRef(null);
+  React.useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("arrived");
+        observer.unobserve(entry.target);
+      }
+    }, {threshold: 0.16});
+
+    main.current.querySelectorAll(".case-head, .exhibit").forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return h(React.Fragment,null,
     h("a",{className:"skip",href:"#projetos"},"Pular para os projetos"),
     h("header",null,h("a",{className:"monogram",href:"#nome","aria-label":"Neto Santos, início"},"NS"),
       h("nav",{"aria-label":"Principal"},h("a",{href:"#projetos"},"Projetos"),h("a",{href:"#sobre"},"Sobre"),h("a",{href:"#contato"},"Contato"))),
-    h("main",null,h(Hero),
+    h("main",{ref:main},h(Hero),
       h("section",{id:"projetos","aria-labelledby":"estudos"},
         h("div",{className:"study-nav"},h("h2",{id:"estudos"},"Estudos de caso"),h("nav",{"aria-label":"Ir para um estudo de caso"},
           projects.map(p=>h("a",{key:p.id,href:"#"+p.id},p.name)))),

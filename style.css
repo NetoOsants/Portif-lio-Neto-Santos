@@ -36,8 +36,8 @@ p { line-height: 1.55 }
 .button { display: inline-block; border-radius: 2rem; background: var(--accent); color: #231625; padding: .8rem 1.4rem; font-weight: 650 }
 .button:hover { background: #ffc3af }
 .textlink { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .32em }
-.art { overflow: hidden; border-radius: 1.5rem; background: #171936; aspect-ratio: 1.45 }
-.art img { width: 100%; height: 100%; object-fit: cover; display: block; transform: translate(var(--x,0),var(--y,0)) scale(1.045); transition: transform .22s ease-out }
+.art { position: relative; overflow: hidden; border-radius: 1.5rem; background: #171936; aspect-ratio: 1.45 }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block }
 #projetos, .about, .contact { border-top: 1px solid var(--line); padding: clamp(2rem,4vw,4rem) 0 }
 h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.065em; line-height: 1.05 }
 .study-nav, .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
@@ -81,5 +81,29 @@ h2 { font-size: clamp(2.1rem,4vw,4.4rem); font-weight: 520; letter-spacing: -.06
   .caption,.about,.contact { gap: .7rem }.viewer-bar { gap: .35rem }.viewer-button { padding: .6rem .75rem }
   .zoom-image img { max-width: none; width: max(100%,650px); max-height: none }.zoom-image { text-align: left }
 }
-@media(prefers-reduced-motion:no-preference){html { scroll-behavior: smooth }.screen-item,.viewer-button { transition: background-color .18s,border-color .18s }}
-@media(prefers-reduced-motion:reduce){.art img { transition: none }}
+@media(prefers-reduced-motion:no-preference){
+  html { scroll-behavior: smooth }
+  .screen-item,.viewer-button { transition: background-color .18s,border-color .18s }
+  .arrived:not(:focus-within) { animation: arrive .55s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes arrive {
+    from { opacity: .66; transform: translateY(20px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .art { perspective: 1150px }
+  .art img {
+    transform: rotateX(var(--turn-x,0deg)) rotateY(var(--turn-y,0deg)) scale(1.08);
+    transition: transform .25s ease-out;
+  }
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,50%),#ffb69a5c 0%,transparent 58%);
+    opacity: 0;
+    transition: opacity .28s ease-out;
+  }
+  .art:hover::after { opacity: .55 }
+}
