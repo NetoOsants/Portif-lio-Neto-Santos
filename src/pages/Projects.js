@@ -8,7 +8,7 @@ function Hero() {
         h("h1", { id: "nome" }, "Neto ", h("em", null, "Santos")),
         h("p", { className: "role" }, "Engenharia de Software · CEUMA")),
       h("div", { className: "hero-description" },
-        h("p", { className: "hero-statement" }, "Desenvolvo interfaces para operações de campo e gestão de dados."),
+        h("p", { className: "hero-statement" }, "Faço o front-end de sistemas usados para acompanhar obras e organizar dados."),
         h("a", { className: "button", href: "#projetos" },
           "Ver projetos", h("span", { "aria-hidden": true }, "↓")))),
     h("nav", { className: "featured-projects", "aria-label": "Projetos em destaque" },

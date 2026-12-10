@@ -61,9 +61,17 @@ function ProjectStage({project}) {
 export default function CaseStudy({project}) {
   const [index, setIndex] = React.useState(0);
   const dialog = React.useRef(null);
+  const galleryTitle = React.useRef(null);
   const touchStart = React.useRef(null);
   const swiped = React.useRef(false);
   const screen = project.screens[index];
+  const decisionScreen = project.screens.findIndex(([id]) => id === project.context.screen);
+
+  function showDecisionScreen() {
+    setIndex(decisionScreen);
+    galleryTitle.current.focus({ preventScroll: true });
+    galleryTitle.current.scrollIntoView({ block: "start" });
+  }
   function advance(offset) {
     setIndex(previous => (previous + offset + project.screens.length) % project.screens.length);
   }
@@ -93,11 +101,15 @@ export default function CaseStudy({project}) {
     h(ProjectStage,{project}),
     h("dl", { className: "case-context", "aria-label": "Contexto do projeto" },
       h("div", null, h("dt", null, "O problema"), h("dd", null, project.context.challenge)),
-      h("div", null, h("dt", null, "Minha participação"), h("dd", null, project.context.contribution)),
-      h("div", null, h("dt", null, "Decisão de interface"), h("dd", null, project.context.decision))),
+      h("div", null, h("dt", null, "O que eu fiz"), h("dd", null, project.context.contribution)),
+      h("div", null, h("dt", null, "Um detalhe da tela"),
+        h("dd", null, project.context.decision,
+          decisionScreen >= 0 && h("button", {
+            type: "button", className: "case-screen-link", onClick: showDecisionScreen,
+          }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↓"))))),
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("div",{className:"gallery-heading"},
-      h("h4",{id:project.id+"-galeria"},"Telas do projeto"),
+      h("h4",{id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
       h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
         project.screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},item[1])))),
     h("div",{className:"exhibit"},

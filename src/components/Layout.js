@@ -7,7 +7,7 @@ export default function Layout() {
   const {theme,toggleTheme} = useContext(ThemeContext);
   const {pathname} = useLocation();
   useEffect(() => {
-    document.title = ({'/':'Projetos','/sobre':'Sobre mim','/github':'No GitHub'}[pathname] || 'Portfólio') + ' | Neto Santos';
+    document.title = ({'/':'Projetos','/sobre':'Sobre mim','/github':'Meu GitHub'}[pathname] || 'Portfólio') + ' | Neto Santos';
     if (!location.hash) window.scrollTo(0,0);
   },[pathname]);
   return h(Fragment,null,

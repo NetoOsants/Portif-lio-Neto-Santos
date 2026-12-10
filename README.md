@@ -2,7 +2,7 @@
 
 [Visitar o portfólio na Vercel](https://portfolio-neto-santos.vercel.app/)
 
-Estudo Engenharia de Software na Universidade CEUMA e desenvolvo interfaces para operações de campo e gestão de dados. Este portfólio reúne dois projetos em que desenvolvi o front-end. No Transágua SGOC, o visitante acompanha uma obra do painel até o diário de campo. No Adequa LGPD, explora o cadastro de processos, o fluxo de dados e as metas de adequação. Cada estudo apresenta o problema, minha participação, uma decisão de interface e quatro capturas reais com legendas, ampliação e navegação por toque.
+Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do Adequa LGPD. No Transágua, mostro como o formulário do diário pede uma justificativa quando a produção fica abaixo da meta. No Adequa, mostro como as abas dividem o cadastro de processos por assunto. Os atalhos dos estudos abrem a captura correspondente na galeria, que também tem ampliação e navegação por toque.
 
 ## Páginas e escopo
 
