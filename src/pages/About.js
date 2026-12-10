@@ -1,5 +1,6 @@
 import React, {createElement as h} from 'react';
 import {Link} from 'react-router-dom';
+import portrait from '../assets/neto-santos.jpeg';
 const highlights = [
   ["Formação","CEUMA","Engenharia de Software"],
   ["Experiência","2 projetos","Desenvolvidos para empresas"],
@@ -28,10 +29,12 @@ export default function About() {
 
     h("main",{id:"perfil"},
       h("section",{className:"profile-intro","aria-labelledby":"perfil-titulo"},
-        h("div",null,
+        h("div",{className:"profile-description"},
           h("h1",{id:"perfil-titulo"},"Sobre ",h("em",null,"mim")),
           h("p",{className:"profile-lead"},"Sou Neto Santos, estudante de Engenharia de Software na Universidade CEUMA. Gosto de entender como as pessoas trabalham e usar isso para desenhar interfaces que façam sentido na prática."),
           h(Link,{className:"profile-link",to:"/#projetos"},"Conhecer meus projetos")),
+        h("figure",{className:"profile-portrait"},
+          h("img",{src:portrait,alt:"Retrato de Neto Santos",width:960,height:1280,decoding:"async"})),
         h("dl",{className:"profile-highlights"},highlights.map(([label,value,detail])=>
           h("div",{key:label},
             h("dt",null,label),
