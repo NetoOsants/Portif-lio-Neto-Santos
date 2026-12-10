@@ -2,13 +2,33 @@ import React, {createElement as h} from 'react';
 import CaseStudy from '../components/CaseStudy';
 import {projects} from '../projects';
 function Hero() {
-  return h("section", {className:"hero", "aria-labelledby":"nome"},
-    h("div",{className:"intro"},
-      h("h1",{id:"nome"},"Neto ",h("em",null,"Santos")),
-      h("p",{className:"role"},"Estudante de Engenharia de Software")),
-    h("div",{className:"hero-description"},
-      h("p",{className:"lead"},"Dois projetos que mostram meu trabalho com interfaces para acompanhamento de obras e gestão de dados."),
-      h("a",{className:"button",href:"#projetos"},"Ver projetos")));
+  return h("section", { className: "project-intro", "aria-labelledby": "nome" },
+    h("div", { className: "hero" },
+      h("div", { className: "intro" },
+        h("h1", { id: "nome" }, "Neto ", h("em", null, "Santos")),
+        h("p", { className: "role" }, "Engenharia de Software · CEUMA")),
+      h("div", { className: "hero-description" },
+        h("p", { className: "hero-statement" }, "Desenvolvo interfaces para operações de campo e gestão de dados."),
+        h("a", { className: "button", href: "#projetos" },
+          "Ver projetos", h("span", { "aria-hidden": true }, "↓")))),
+    h("nav", { className: "featured-projects", "aria-label": "Projetos em destaque" },
+      projects.map(project => h("a", {
+        className: "featured-project " + project.id,
+        key: project.id,
+        href: "#" + project.id,
+        "aria-label": "Ver estudo de caso de " + project.name,
+      },
+      h("span", { className: "featured-caption" },
+        h("span", { className: "featured-area" }, project.area),
+        h("strong", null, project.name),
+        h("span", { className: "featured-summary" }, project.preview)),
+      h("span", { className: "featured-screen" },
+        h("img", {
+          src: "/telas/" + project.screens[0][0] + ".webp",
+          alt: "",
+          decoding: "async",
+        })),
+      h("span", { className: "featured-action", "aria-hidden": true }, "Ver projeto →")))));
 }
 export default function Projects() {
   const main = React.useRef(null);

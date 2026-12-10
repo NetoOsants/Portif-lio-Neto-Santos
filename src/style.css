@@ -33,20 +33,49 @@ header nav a:hover,header nav a[aria-current="page"] { color: var(--accent) }
 header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3rem }
 .monogram { font: italic 2.2rem Georgia,serif; letter-spacing: -.12em; color: var(--accent) }
 
+.project-intro { padding-bottom: clamp(1.35rem,3vw,2.5rem); border-bottom: 1px solid var(--line) }
 .hero {
-  display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: clamp(1rem,4vw,4rem);
-  padding: clamp(2.25rem,5vw,4.25rem) 0; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: .91fr 1.09fr; align-items: center;
+  gap: clamp(1.2rem,4.4vw,4rem); padding: clamp(2.25rem,4.55vw,4rem) 0 clamp(1.45rem,3.5vw,3rem);
 }
 h1 { font-size: clamp(3.55rem,7.3vw,7rem); line-height: .95; font-weight: 620; letter-spacing: -.082em }
 h1 em { color: var(--accent); font-family: Georgia,serif; font-weight: 400 }
-.role { margin-top: 1rem; font-weight: 550 }
-.hero-description { max-width: 35ch }
+.hero h1 { font-size: clamp(3.45rem,7.3vw,6.65rem); line-height: .9 }
+.hero h1 em { display: block }
+.role { margin-top: .95rem; color: var(--muted); font-weight: 550 }
+.hero-description { border-left: 1px solid var(--line); padding-left: clamp(1.25rem,4.5vw,4rem) }
+.hero-statement { max-width: 23ch; font-size: clamp(1.55rem,3.25vw,3.1rem); font-weight: 650; line-height: 1.11; letter-spacing: -.043em }
 .lead { color: var(--muted); font-size: clamp(1rem,1.5vw,1.2rem) }
 .button {
   display: inline-block; margin-top: 1rem; border-radius: .6rem; background: var(--accent);
   color: #231625; padding: .7rem 1rem; font-weight: 650;
 }
 .button:hover { background: #ffc3af }
+.hero .button { display: inline-flex; align-items: center; gap: .8rem }
+
+.featured-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem,1.8vw,1.4rem) }
+.featured-project {
+  display: grid; grid-template-columns: .76fr 1fr; grid-template-areas: "copy screen" "action screen";
+  grid-template-rows: 1fr auto; align-items: start; gap: .7rem clamp(.75rem,2.15vw,1.7rem);
+  min-width: 0; padding: clamp(.8rem,1.8vw,1.4rem); border: 1px solid var(--line);
+  border-left: 3px solid var(--feature-accent); border-radius: .85rem; background: var(--surface);
+}
+.featured-project:hover { border-color: var(--feature-accent) }
+.featured-project.transagua { --feature-accent: #9cf4f5 }
+.featured-project.adequa { --feature-accent: #d1b8ff }
+.featured-caption { grid-area: copy; display: grid; gap: .36rem; min-width: 0 }
+.featured-area { font-size: .76rem; color: var(--feature-accent); font-weight: 650 }
+.featured-caption strong { font: 400 clamp(1.5rem,2.65vw,2.55rem)/.98 Georgia,serif; letter-spacing: -.045em }
+.featured-summary { font-size: clamp(.8rem,1.3vw,.93rem); color: var(--muted); line-height: 1.35 }
+.featured-screen {
+  grid-area: screen; align-self: center; aspect-ratio: 1.55; min-width: 0; display: block;
+  border: 1px solid var(--line); border-radius: .48rem; overflow: hidden; background: #fff;
+}
+.featured-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 14% }
+.featured-action { grid-area: action; align-self: end; color: var(--accent); font-size: .88rem; font-weight: 650 }
+.featured-project:hover .featured-action { text-decoration: underline; text-underline-offset: .2em }
+[data-theme=claro] .featured-project.transagua { --feature-accent: #1d6872 }
+[data-theme=claro] .featured-project.adequa { --feature-accent: #67459d }
 
 #projetos {
   display: grid; grid-template-columns: minmax(9.9rem,15%) minmax(0,1fr);
@@ -70,6 +99,14 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 Georgia,serif; letter-spacing: -
   min-width: 0; border: 1px solid var(--line); border-radius: 1.15rem;
   background: var(--surface); scroll-margin-top: 1rem;
 }
+.case-context {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem;
+  margin: 0 clamp(1rem,2.5vw,1.65rem); padding: clamp(1.1rem,2.5vw,1.6rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.case-context div + div { border-left: 1px solid var(--line); padding-left: 1.25rem }
+.case-context dt { margin-bottom: .4rem; font-size: .87rem; font-weight: 700 }
+.case-context dd { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.5 }
 .project-stage {
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
   min-height: 17rem; border-radius: 1.1rem 1.1rem 0 0; background: #091e31;
@@ -239,9 +276,24 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 Georgia,serif; letter-spacing: -
   .stage-copy h3 { text-wrap: initial }
   .tool-list { grid-template-columns: repeat(3,minmax(0,1fr)) }
 }
+@media(max-width:740px) {
+  .featured-project { grid-template-columns: 1fr; grid-template-areas: "copy" "screen" "action"; grid-template-rows: 1fr auto auto }
+  .featured-caption strong { font-size: clamp(1.3rem,5vw,2rem) }
+  .featured-summary { display: none }
+}
 @media(max-width:600px) {
   .hero,.site-end,.profile-intro,.profile-skills { grid-template-columns: 1fr }
-  .hero { gap: 1rem }
+  .hero { gap: 1rem; padding-top: 2rem }
+  .hero h1 { font-size: clamp(2.75rem,10.8vw,4.7rem) }
+  .hero h1 em { display: inline }
+  .role { margin-top: .65rem; font-size: .88rem }
+  .hero-description { border-left: 0; padding-left: 0 }
+  .hero-statement { max-width: 24ch }
+  .hero .button { margin-top: .8rem; padding: .55rem .7rem; font-size: .89rem }
+  .featured-area { font-size: .65rem; line-height: 1.25 }
+  .featured-action { font-size: .78rem }
+  .case-context { grid-template-columns: 1fr; gap: .8rem }
+  .case-context div + div { border-left: 0; border-top: 1px solid var(--line); padding: .68rem 0 0 }
   .project-stage { align-items: start; min-height: 15rem }
   .stage-copy { width: 100%; padding: 1.25rem 1rem }
   .stage-copy h3 { font-size: clamp(2.35rem,9vw,3.3rem) }
@@ -260,6 +312,9 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 Georgia,serif; letter-spacing: -
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth }
   .screen-item,.viewer-button { transition: background-color .18s,border-color .18s }
+  .featured-project { transition: border-color .18s }
+  .featured-screen img { transition: transform .24s }
+  .featured-project:hover .featured-screen img { transform: scale(1.035) }
   .intro,.hero-description { animation: arrive .7s cubic-bezier(.22,.61,.36,1) both }
   .hero-description { animation-delay: .08s }
   .arrived:not(:focus-within) { animation: arrive .63s cubic-bezier(.22,.61,.36,1) both }

@@ -91,6 +91,10 @@ export default function CaseStudy({project}) {
   }
   return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
     h(ProjectStage,{project}),
+    h("dl", { className: "case-context", "aria-label": "Contexto do projeto" },
+      h("div", null, h("dt", null, "O problema"), h("dd", null, project.context.challenge)),
+      h("div", null, h("dt", null, "Minha participação"), h("dd", null, project.context.contribution)),
+      h("div", null, h("dt", null, "Decisão de interface"), h("dd", null, project.context.decision))),
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("div",{className:"gallery-heading"},
       h("h4",{id:project.id+"-galeria"},"Telas do projeto"),

@@ -2,11 +2,11 @@
 
 [Visitar o portfólio na Vercel](https://portfolio-neto-santos.vercel.app/)
 
-Estudo Engenharia de Software na Universidade CEUMA. Este portfólio apresenta dois projetos para empresas. No Transágua SGOC, o visitante acompanha uma obra do painel até o diário de campo. No Adequa LGPD, explora o cadastro de processos, o fluxo de dados e as metas de adequação. Cada galeria reúne quatro capturas reais com legendas, ampliação e navegação por toque.
+Estudo Engenharia de Software na Universidade CEUMA e desenvolvo interfaces para operações de campo e gestão de dados. Este portfólio reúne dois projetos em que desenvolvi o front-end. No Transágua SGOC, o visitante acompanha uma obra do painel até o diário de campo. No Adequa LGPD, explora o cadastro de processos, o fluxo de dados e as metas de adequação. Cada estudo apresenta o problema, minha participação, uma decisão de interface e quatro capturas reais com legendas, ampliação e navegação por toque.
 
 ## Páginas e escopo
 
-- [Projetos](https://portfolio-neto-santos.vercel.app/) reúne os estudos de caso e as galerias.
+- [Projetos](https://portfolio-neto-santos.vercel.app/) mostra as duas prévias na abertura e reúne os estudos de caso e suas galerias.
 - [Sobre mim](https://portfolio-neto-santos.vercel.app/sobre) apresenta minha formação, habilidades, ferramentas e objetivo profissional.
 - [GitHub](https://portfolio-neto-santos.vercel.app/github) consulta meus seis repositórios públicos atualizados mais recentemente. O visitante pode abrir cada repositório, acessar o perfil e repetir a consulta em caso de falha.
 
