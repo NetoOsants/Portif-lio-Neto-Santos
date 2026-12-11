@@ -29,6 +29,7 @@
   --accent: #ffa58e;
   --line: #3c3d59;
   --surface: #17182f;
+  --ui-ease-out: cubic-bezier(.23,1,.32,1);
   background: var(--ink);
   color: var(--paper);
   --display-type: Baskervville, Georgia, serif;
@@ -228,7 +229,11 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
   display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 1.82; background: #fff;
   border: none; border-radius: .45rem; padding: 0; cursor: zoom-in;
 }
-.image-button img { display: block; width: 100%; height: 100%; object-fit: contain }
+.image-track {
+  position: absolute; inset: 0 -100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: minmax(0,1fr); pointer-events: none; user-select: none;
+}
+.image-track img { display: block; width: 100%; height: 100%; object-fit: contain }
 .expand {
   position: absolute; bottom: .55rem; right: .55rem; background: #171830ed; color: white;
   padding: .38rem .68rem; border-radius: 2rem; font-size: .82rem;
@@ -356,32 +361,25 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
 }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth }
-  .screen-item,.viewer-button { transition: background-color .18s,border-color .18s }
+  .screen-item,.viewer-button {
+    transition: background-color .15s,border-color .15s,transform .16s var(--ui-ease-out);
+  }
+  :is(.screen-item,.viewer-button):active { transform: scale(.975); transition-duration: .1s }
   .featured-project { transition: border-color .18s }
   .featured-screen img { transition: transform .24s }
   .featured-project { animation: arrive .55s .1s cubic-bezier(.22,.61,.36,1) both }
   .featured-project + .featured-project { animation-delay: .17s }
-  .screen-item[aria-pressed=true]::after { animation: select-screen .24s ease-out both }
-  .page-content { animation: page-enter .32s cubic-bezier(.22,.61,.36,1) both }
-  .lightbox[open] { animation: viewer-enter .27s cubic-bezier(.22,.61,.36,1) both }
-  .lightbox[open]::backdrop { animation: backdrop-enter .24s ease-out }
+  .page-content:not([data-page="/"]) { animation: page-enter .22s var(--ui-ease-out) both }
   .intro,.hero-description { animation: arrive .7s cubic-bezier(.22,.61,.36,1) both }
   .hero-description { animation-delay: .08s }
   .arrived:not(:focus-within) { animation: arrive .63s cubic-bezier(.22,.61,.36,1) both }
-  .image-button img { animation: screen-enter .42s cubic-bezier(.22,.61,.36,1) both }
-  .caption-content { animation: caption-enter .32s ease-out both }
   .stage-in-view .water-bands { animation: tide-arrival 2.15s cubic-bezier(.15,.7,.2,1) both }
   :is(.stage-in-view,[data-replay]) .flow-traces i { animation: connect 1s .12s ease-out both; transform-origin: left }
   :is(.stage-in-view,[data-replay]) .flow-traces i::after { animation: data-pulse 1.6s .3s ease-in-out both }
   :is(.stage-in-view,[data-replay]) .flow-nodes i { animation: node-arrival .62s calc(.32s + var(--node) * .095s) ease-out both }
 
   @keyframes page-enter { from { opacity: .35; transform: translateY(7px) } }
-  @keyframes viewer-enter { from { opacity: 0; transform: translateY(12px) scale(.98) } }
-  @keyframes backdrop-enter { from { opacity: 0 } }
-  @keyframes select-screen { from { opacity: .35; transform: scaleX(.15) } }
   @keyframes arrive { from { opacity: .45; transform: translateY(20px) } }
-  @keyframes screen-enter { from { opacity: .48; transform: translateX(3%) scale(1.025) } }
-  @keyframes caption-enter { from { opacity: .55; transform: translateY(7px) } }
   @keyframes tide-arrival {
     from { transform: translate(30%,28%) rotate(2deg); opacity: .1 }
     55% { opacity: 1 }
@@ -393,6 +391,27 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
     60% { box-shadow: inset 0 0 28px #c792ff84, 0 0 18px #b46aff5e }
   }
 }
+@supports (transition-behavior: allow-discrete) and (overlay: auto) {
+  @media(prefers-reduced-motion:no-preference) {
+    .lightbox {
+      opacity: 0; transform: translateY(10px) scale(.985);
+      transition: opacity .16s var(--ui-ease-out), transform .16s var(--ui-ease-out),
+        display .16s allow-discrete, overlay .16s allow-discrete;
+    }
+    .lightbox::backdrop {
+      opacity: 0;
+      transition: opacity .16s var(--ui-ease-out), display .16s allow-discrete, overlay .16s allow-discrete;
+    }
+    .lightbox:not([open]),.lightbox:not([open])::backdrop { pointer-events: none }
+    .lightbox[open],.lightbox[open]::backdrop { opacity: 1; transition-duration: .24s }
+    .lightbox[open] { transform: none }
+
+    @starting-style {
+      .lightbox[open] { opacity: 0; transform: translateY(10px) scale(.985) }
+      .lightbox[open]::backdrop { opacity: 0 }
+    }
+  }
+}
 @media(min-width:601px) and (prefers-reduced-motion:no-preference) {
   .hero-description::before {
     content: ""; position: absolute; top: 0; left: -1px; width: 1px; height: 3rem;
@@ -401,7 +420,7 @@ h2 { font: 400 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
   }
   @keyframes trace-heading { from { opacity: 0; transform: translateY(-.6rem) } 45% { opacity: 1 } to { opacity: 0; transform: translateY(4.1rem) } }
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .featured-screen { transition: transform .24s cubic-bezier(.22,.61,.36,1) }
   .featured-project:hover .featured-screen {
     transform: perspective(42rem) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-2px);

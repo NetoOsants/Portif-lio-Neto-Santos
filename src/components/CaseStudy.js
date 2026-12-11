@@ -1,4 +1,5 @@
 import React, {createElement as h} from 'react';
+import useGallerySwipe from '../hooks/useGallerySwipe';
 import {createWaterSurface} from './water';
 function Photo({screen, ...props}) {
   return h("img", {src:"/telas/" + screen[0] + ".webp", alt:screen[2], ...props});
@@ -68,10 +69,12 @@ export default function CaseStudy({project}) {
   const dialog = React.useRef(null);
   const imageViewport = React.useRef(null);
   const galleryTitle = React.useRef(null);
-  const touchStart = React.useRef(null);
-  const swiped = React.useRef(false);
-  const screen = project.screens[index];
-  const decisionScreen = project.screens.findIndex(([id]) => id === project.context.screen);
+  const {screens} = project;
+  const screen = screens[index];
+  const previousScreen = screens[(index + screens.length - 1) % screens.length];
+  const nextScreen = screens[(index + 1) % screens.length];
+  const decisionScreen = screens.findIndex(([id]) => id === project.context.screen);
+  const {trackRef, touchHandlers, consumeSwipeClick} = useGallerySwipe(index, advance);
 
   function showDecisionScreen() {
     setIndex(decisionScreen);
@@ -79,29 +82,11 @@ export default function CaseStudy({project}) {
     galleryTitle.current.scrollIntoView({ block: "start" });
   }
   function advance(offset) {
-    setIndex(previous => (previous + offset + project.screens.length) % project.screens.length);
+    setIndex(previous => (previous + offset + screens.length) % screens.length);
     imageViewport.current?.scrollTo(0, 0);
   }
-  function startSwipe(event) {
-    swiped.current = false;
-    touchStart.current = event.touches.length === 1 ? event.touches[0] : null;
-  }
-  function endSwipe(event) {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start || event.touches.length > 0) return;
-    const end = event.changedTouches[0];
-    const horizontal = end.clientX - start.clientX;
-    const vertical = end.clientY - start.clientY;
-    if (Math.abs(horizontal) < 45 || Math.abs(horizontal) <= Math.abs(vertical) * 1.25) return;
-    swiped.current = true;
-    advance(horizontal < 0 ? 1 : -1);
-  }
   function openGallery(event) {
-    if (swiped.current && event.detail !== 0) {
-      swiped.current = false;
-      return;
-    }
+    if (consumeSwipeClick(event)) return;
     setMagnified(false);
     imageViewport.current?.scrollTo(0, 0);
     dialog.current.showModal();
@@ -137,11 +122,13 @@ export default function CaseStudy({project}) {
           h(Photo,{screen:item,alt:"",loading:"lazy",decoding:"async"}),
           h("span",null,item[1]))))),
     h("div",{className:"exhibit"},
-      h("div",{className:"display",onTouchStart:startSwipe,onTouchEnd:endSwipe,
-        onTouchCancel:()=>{touchStart.current=null;},
-        onPointerDown:event=>{if(event.pointerType==="mouse") swiped.current=false;}},
+      h("div",{className:"display",...touchHandlers},
         h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
-          h(Photo,{key:screen[0],screen,decoding:"async",loading:"lazy"}),h("span",{className:"expand"},"Ampliar ⤢")))),
+          h("span",{className:"image-track",ref:trackRef},
+            h(Photo,{key:previousScreen[0],screen:previousScreen,alt:"","aria-hidden":true,decoding:"async"}),
+            h(Photo,{key:screen[0],screen,decoding:"async"}),
+            h(Photo,{key:nextScreen[0],screen:nextScreen,alt:"","aria-hidden":true,decoding:"async"})),
+          h("span",{className:"expand"},"Ampliar ⤢")))),
     h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
     h("div",{className:"caption","aria-live":"polite"},
       h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),

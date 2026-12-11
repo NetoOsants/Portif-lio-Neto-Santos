@@ -40,11 +40,13 @@ pnpm preview
 | src/pages | Projetos, perfil e repositórios. Cada página compõe o conteúdo de uma rota. |
 | src/components | Layout com cabeçalho, Outlet e rodapé. Button, Card e CaseStudy são reutilizados. |
 | src/services | api.js faz o fetch na API pública do GitHub e verifica o status HTTP. |
-| src/hooks | useRepositories controla carregamento, sucesso, falha e nova tentativa. Cancela a requisição quando a página é desmontada. |
+| src/hooks | useRepositories controla e cancela a consulta ao GitHub. useGallerySwipe acompanha o gesto na galeria e muda a tela selecionada ao soltar. |
 | src/contexts | ThemeContext compartilha o tema. O provedor lê a preferência inicial e salva alterações em localStorage. |
 | public | Capturas WebP e ícones das tecnologias, com a licença do Devicon. |
 
 React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. O CSS anima a troca de páginas, as prévias e o fluxo do Adequa. No Transágua, Canvas 2D desenha a água e reage ao ponteiro. As transições respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
+
+Na galeria, a captura acompanha o dedo com `transform`. O React atualiza a seleção quando o gesto termina, considerando a distância e a velocidade do deslize. A ampliação usa `<dialog>` para manter o foco no visor e devolvê-lo ao botão ao fechar.
 
 A consulta é feita pelo navegador em [api.github.com/users/NetoOsants/repos](https://api.github.com/users/NetoOsants/repos?sort=updated&per_page=6). O acesso é público e sujeito ao limite de requisições do GitHub.
 

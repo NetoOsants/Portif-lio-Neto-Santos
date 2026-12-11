@@ -16,6 +16,6 @@ export default function Layout() {
         h(NavLink,{to:'/',end:true},'Projetos'),h(NavLink,{to:'/sobre'},'Sobre mim'),
         h(NavLink,{to:'/github'},'GitHub'),h('a',{href:'#contato'},'Contato')),
       h(Button,{onClick:toggleTheme,'aria-pressed':theme==='claro'},'Tema claro')),
-    h('div',{className:'page-content',key:pathname},h(Outlet)),
+    h('div',{className:'page-content',key:pathname,'data-page':pathname},h(Outlet)),
     h(Contact));
 }
