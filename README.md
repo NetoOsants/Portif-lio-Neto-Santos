@@ -44,7 +44,7 @@ pnpm preview
 | src/contexts | ThemeContext compartilha o tema. O provedor lê a preferência inicial e salva alterações em localStorage. |
 | public | Capturas WebP e ícones das tecnologias, com a licença do Devicon. |
 
-React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. O CSS anima a troca de páginas, as prévias e o fluxo do Adequa quando solicitado. No Transágua, Canvas 2D desenha a água e reage ao ponteiro. As transições respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
+React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. A abertura usa CSS para revelar o título, destacar as prévias e indicar o progresso da rolagem. No Adequa, `IntersectionObserver` inicia a animação das abas do cadastro quando elas entram na tela. No Transágua, Canvas 2D desenha a água e reage ao ponteiro e ao toque. Os efeitos respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
 
 Na galeria, a captura acompanha o dedo com `transform`. O React atualiza a seleção quando o gesto termina, considerando a distância e a velocidade do deslize. A ampliação usa `<dialog>` para manter o foco no visor e devolvê-lo ao botão ao fechar.
 

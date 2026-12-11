@@ -4,12 +4,10 @@ import {createWaterSurface} from './water';
 function Photo({screen, ...props}) {
   return h("img", {src:"/telas/" + screen[0] + ".webp", alt:screen[2], ...props});
 }
-function ProjectStage({project}) {
-  const [flowRun, setFlowRun] = React.useState(0);
+function WaterStage({project}) {
   const stage = React.useRef(null);
   const canvas = React.useRef(null);
   const water = React.useRef(null);
-  const isWater = project.id === "transagua";
 
   React.useEffect(() => {
     if (!canvas.current) return;
@@ -43,26 +41,37 @@ function ProjectStage({project}) {
   }
 
   return h("div", {ref:stage, className:"project-stage"},
-    isWater
-      ? h("div", {className:"stage-art water-art", "aria-hidden":true,
-          onPointerDown:rippleAtPointer,
-          onPointerMove:event=>{if(event.pointerType==="mouse") rippleAtPointer(event);}},
-          h("div",{className:"water-bands"},h("i"),h("i"),h("i"),h("i"),h("i")),
-          h("canvas",{className:"water-canvas",ref:canvas}))
-      : h("div",{className:"stage-art data-art",key:flowRun,"aria-hidden":true,"data-replay":flowRun > 0 ? "" : undefined},
-          h("div",{className:"flow-traces"},h("i"),h("i"),h("i")),
-          h("div",{className:"flow-nodes"},Array.from({length:6},(_,index)=>
-            h("i",{key:index,style:{"--node":index}})))),
+    h("div", {className:"stage-art water-art", "aria-hidden":true,
+      onPointerDown:rippleAtPointer,
+      onPointerMove:event=>{if(event.pointerType==="mouse") rippleAtPointer(event);}},
+      h("div",{className:"water-bands"},h("i"),h("i"),h("i"),h("i"),h("i")),
+      h("canvas",{className:"water-canvas",ref:canvas})),
     h("div",{className:"stage-copy"},
       h("p",{className:"area"},project.area),
       h("h3",{id:project.id+"-titulo"},project.name),
-      h("p",{className:"summary"},project.summary)),
-    h("div",{className:"stage-interaction"},
-      isWater
-        ? h("button",{type:"button",className:"ripple-button",
-          onClick:()=>water.current?.ripple(0.75,0.76,1.15)},"Criar ondas")
-        : h("button",{type:"button",className:"ripple-button flow-button",
-          onClick:()=>setFlowRun(run => run + 1)},"Animar o fluxo")));
+      h("p",{className:"summary"},project.summary)));
+}
+
+function ProcessFlow() {
+  const diagram = React.useRef(null);
+  React.useEffect(() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const element = diagram.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.45) return;
+      element.dataset.flowVisible = '';
+      observer.disconnect();
+    }, {threshold: 0.45});
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return h('figure', {className:'process-flow',ref:diagram},
+    h('figcaption', null, 'Abas do cadastro'),
+    h('ul', {className:'process-branches'}, ['Armazenamento', 'Backup', 'Riscos'].map((label, index) =>
+      h('li', {key:label, style:{'--branch':index}},
+        h('span', {className:'process-connector', 'aria-hidden':true}),
+        h('span', null, label)))));
 }
 
 export default function CaseStudy({project}) {
@@ -107,7 +116,9 @@ export default function CaseStudy({project}) {
     setMagnified(current => !current);
   }
   return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
-    h(ProjectStage,{project}),
+    project.id === "transagua" ? h(WaterStage,{project}) : h("div", {className:"adequa-intro"},
+      h("div", null, h("p", {className:"area"}, project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
+      h("p", {className:"summary"}, project.summary)),
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
     h("div",{className:"exhibit"},
@@ -131,6 +142,7 @@ export default function CaseStudy({project}) {
       h("div", null, h("dt", null, "O que eu fiz"), h("dd", null, project.context.contribution)),
       h("div", null, h("dt", null, "Um detalhe da tela"),
         h("dd", null, project.context.decision,
+          project.id === "adequa" && h(ProcessFlow),
           decisionScreen >= 0 && h("button", {
             type: "button", className: "case-screen-link", onClick: showDecisionScreen,
           }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↑"))))),

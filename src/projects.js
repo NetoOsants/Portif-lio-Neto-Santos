@@ -22,7 +22,7 @@ export const projects = [
     context: {
       challenge: "Cada processo reúne informações bem diferentes, como base legal, retenção e riscos. Quem revisa precisa saber onde encontrar cada informação.",
       contribution: "Fiz o front-end das telas de cadastro, fluxo de dados e acompanhamento das metas.",
-      decision: "O cadastro abre nos dados do processo. Armazenamento, Backup e Riscos têm abas próprias, então dá para trabalhar em um assunto por vez.",
+      decision: "O cadastro abre nos dados do processo. As outras abas separam assuntos que costumam ser revisados em momentos diferentes.",
       screen: "cadastro",
       screenLabel: "Ver as abas do cadastro",
     },
