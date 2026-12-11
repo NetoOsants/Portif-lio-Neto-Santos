@@ -1,5 +1,6 @@
 import React, {createElement as h} from 'react';
 import useGallerySwipe from '../hooks/useGallerySwipe';
+import AdequaDemo from './AdequaDemo';
 import {createWaterSurface} from './water';
 function Photo({screen, ...props}) {
   return h("img", {src:"/telas/" + screen[0] + ".webp", alt:screen[2], ...props});
@@ -52,28 +53,6 @@ function WaterStage({project}) {
       h("p",{className:"summary"},project.summary)));
 }
 
-function ProcessFlow() {
-  const diagram = React.useRef(null);
-  React.useEffect(() => {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const element = diagram.current;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.45) return;
-      element.dataset.flowVisible = '';
-      observer.disconnect();
-    }, {threshold: 0.45});
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return h('figure', {className:'process-flow',ref:diagram},
-    h('figcaption', null, 'Abas do cadastro'),
-    h('ul', {className:'process-branches'}, ['Armazenamento', 'Backup', 'Riscos'].map((label, index) =>
-      h('li', {key:label, style:{'--branch':index}},
-        h('span', {className:'process-connector', 'aria-hidden':true}),
-        h('span', null, label)))));
-}
-
 export default function CaseStudy({project}) {
   const [index, setIndex] = React.useState(0);
   const [magnified, setMagnified] = React.useState(false);
@@ -119,6 +98,7 @@ export default function CaseStudy({project}) {
     project.id === "transagua" ? h(WaterStage,{project}) : h("div", {className:"adequa-intro"},
       h("div", null, h("p", {className:"area"}, project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
       h("p", {className:"summary"}, project.summary)),
+    project.id === "adequa" && h(AdequaDemo),
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
     h("div",{className:"exhibit"},
@@ -142,7 +122,6 @@ export default function CaseStudy({project}) {
       h("div", null, h("dt", null, "O que eu fiz"), h("dd", null, project.context.contribution)),
       h("div", null, h("dt", null, "Um detalhe da tela"),
         h("dd", null, project.context.decision,
-          project.id === "adequa" && h(ProcessFlow),
           decisionScreen >= 0 && h("button", {
             type: "button", className: "case-screen-link", onClick: showDecisionScreen,
           }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↑"))))),

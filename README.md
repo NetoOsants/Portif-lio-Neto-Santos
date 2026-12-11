@@ -6,7 +6,7 @@ Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do 
 
 ## Páginas e escopo
 
-- [Projetos](https://portfolio-neto-santos.vercel.app/) abre com duas capturas do trabalho. Nos estudos de caso, as galerias ficam ao lado do contexto no desktop e antes dos detalhes no celular.
+- [Projetos](https://portfolio-neto-santos.vercel.app/) abre com uma demonstração do diário de obra do Transágua. O estudo do Adequa inclui um cadastro de exemplo com abas navegáveis. As capturas originais aparecem nas galerias dos dois projetos.
 - [Sobre mim](https://portfolio-neto-santos.vercel.app/sobre) apresenta minha formação, habilidades, ferramentas e objetivo profissional.
 - [GitHub](https://portfolio-neto-santos.vercel.app/github) consulta meus seis repositórios públicos atualizados mais recentemente. O visitante pode abrir cada repositório, acessar o perfil e repetir a consulta em caso de falha.
 
@@ -44,7 +44,7 @@ pnpm preview
 | src/contexts | ThemeContext compartilha o tema. O provedor lê a preferência inicial e salva alterações em localStorage. |
 | public | Capturas WebP e ícones das tecnologias, com a licença do Devicon. |
 
-React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. A abertura usa CSS para revelar o título, destacar as prévias e indicar o progresso da rolagem. No Adequa, `IntersectionObserver` inicia a animação das abas do cadastro quando elas entram na tela. No Transágua, Canvas 2D desenha a água e reage ao ponteiro e ao toque. Os efeitos respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
+React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. Na abertura, o diário usa estado local do React para atualizar a meta e exigir uma justificativa quando necessário. O botão de conferência valida um registro de exemplo no navegador. No Adequa, as abas atualizam o cadastro de exemplo e aceitam navegação pelas setas. No estudo do Transágua, Canvas 2D desenha a água e reage ao ponteiro e ao toque. Os efeitos respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
 
 Na galeria, a captura acompanha o dedo com `transform`. O React atualiza a seleção quando o gesto termina, considerando a distância e a velocidade do deslize. A ampliação usa `<dialog>` para manter o foco no visor e devolvê-lo ao botão ao fechar.
 

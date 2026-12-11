@@ -1,0 +1,179 @@
+@property --demo-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.diario-demo {
+  --diario-ink: #11212d;
+  --diario-panel: #192f3e;
+  --diario-line: #3a5768;
+  --diario-fg: #f2faff;
+  --diario-muted: #bad0dc;
+  --diario-accent: #82e0e5;
+  --diario-state: var(--diario-accent);
+  min-width: 0;
+  isolation: isolate;
+  padding: clamp(.9rem, 2.25vw, 2rem);
+  color: var(--diario-fg);
+  border: 1px solid var(--diario-line);
+  border-top-color: #74bdc4;
+  border-radius: .55rem;
+  background: radial-gradient(ellipse at 100% 0%, #23465c 0%, transparent 53%), var(--diario-ink);
+  box-shadow: 0 1.5rem 3rem #050d1a26;
+  scroll-margin-top: 1rem;
+}
+.diario-demo[data-result=below] { --diario-state: #ffcb89 }
+.diario-demo[data-result=empty] { --diario-state: var(--diario-muted) }
+.diario-demo :focus-visible { outline-color: var(--diario-accent) }
+
+.diario-top, .adequa-demo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+}
+.demo-label, .demo-mark {
+  font: 600 .76rem/1.35 ui-monospace, Consolas, monospace;
+  letter-spacing: .008em;
+}
+.diario-top .demo-label { color: var(--diario-accent) }
+.diario-top h2, .adequa-demo-head h4 {
+  font: 400 clamp(1.65rem, 3.15vw, 2.8rem)/1.05 var(--display-type);
+  letter-spacing: -.045em;
+}
+.diario-top h2 { margin-top: .25rem }
+.demo-mark { color: var(--diario-muted) }
+
+.diario-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: clamp(.65rem, 2.25vw, 2rem);
+  margin-top: 1rem;
+  border-top: 1px solid var(--diario-line);
+  padding-top: 1rem;
+}
+.diario-form label { display: block; margin-bottom: .35rem; font-size: .92rem; font-weight: 650 }
+.diario-input { position: relative; max-width: 24rem }
+.diario-input span {
+  position: absolute; top: 50%; right: .8rem;
+  transform: translateY(-50%);
+  pointer-events: none; color: var(--diario-muted);
+}
+.diario-form input, .diario-form textarea {
+  display: block;
+  width: 100%; min-height: 44px;
+  padding: .52rem .7rem;
+  font: inherit;
+  border-radius: .3rem; border: 1px solid #60798a;
+  color: var(--diario-fg); background: #101e2a;
+}
+.diario-form input { padding-right: 2.2rem; font-size: 1.22rem; font-variant-numeric: tabular-nums }
+.diario-form textarea { resize: vertical; min-height: 3rem; line-height: 1.18 }
+.diario-form textarea::placeholder { color: #a9bdc9 }
+.diario-presets { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem }
+.diario-presets button, .diario-check {
+  min-height: 44px;
+  padding: .4rem .66rem;
+  border: 1px solid #587688; border-radius: .27rem; background: transparent;
+  white-space: normal; font-weight: 620; font-size: .86rem;
+}
+.diario-presets button:is(:hover,[aria-pressed=true]) { background: #254554; border-color: var(--diario-accent) }
+
+.diario-target { display: flex; align-items: center; gap: .7rem; color: var(--diario-muted); align-self: center }
+.diario-meter {
+  display: grid; place-items: center;
+  width: clamp(4.35rem,8vw,6.7rem); aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--diario-state) var(--demo-progress, 0%), #385668 0%);
+  flex: none;
+}
+.diario-meter > span {
+  display: grid; place-items: center;
+  width: 86%; aspect-ratio: 1; padding: .15rem;
+  overflow: hidden; overflow-wrap: anywhere;
+  border-radius: 50%; background: #11232f;
+  color: var(--diario-fg); font-size: clamp(1rem,2vw,1.6rem);
+  font-weight: 660; font-variant-numeric: tabular-nums;
+}
+.diario-target-value { color: var(--diario-fg); font-size: clamp(1.16rem,2.1vw,1.65rem); line-height: 1.12; white-space: nowrap }
+
+.diario-validation {
+  grid-column: 1 / -1; margin-top: .85rem;
+  min-block-size: 8.35rem; padding: .72rem .8rem;
+  background: var(--diario-panel); border: 1px solid var(--diario-line); border-radius: .33rem;
+}
+.diario-demo[data-result=below] .diario-validation { border-color: #a97845; background: #35302e }
+.diario-state { display: flex; gap: .38rem .58rem; flex-wrap: wrap; align-items: center; color: var(--diario-state) }
+.diario-state strong { font-weight: 680 }
+.diario-state-dot { width: .52rem; aspect-ratio: 1; border-radius: 50%; background: currentColor }
+.diario-remaining { margin-left: auto; color: var(--diario-muted); font-size: .88rem }
+.diario-reason { margin-top: .4rem }
+.diario-reason label { margin-bottom: .22rem }
+.diario-instruction { margin-top: .65rem; color: var(--diario-muted); max-width: 36ch }
+
+.diario-actions { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .8rem }
+.diario-check { color: #0c2731; background: var(--diario-accent); border-color: var(--diario-accent); font-size: .93rem }
+.diario-check:hover { background: #acf1f2 }
+.diario-actions a {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 44px;
+  color: var(--diario-muted); text-decoration: underline; text-underline-offset: .19em; font-size: .9rem;
+}
+.diario-actions a:hover { color: var(--diario-fg) }
+.diario-feedback { grid-column: 1 / -1; min-block-size: 1.2rem; font-size: .88rem; margin-top: .05rem }
+.diario-feedback[data-kind=success] { color: var(--diario-accent) }
+.diario-feedback[data-kind=error] { color: #ffcb89 }
+
+.adequa-demo {
+  grid-area: demo; min-width: 0;
+  border: 1px solid var(--line); border-top-color: var(--accent); border-radius: .45rem;
+  background: var(--surface);
+}
+.adequa-demo-head { padding: clamp(.75rem, 2vw, 1.35rem) clamp(.7rem, 2vw, 1.5rem) .75rem }
+.adequa-demo-head h4 { font-size: clamp(1.45rem, 2.6vw, 2.2rem) }
+.adequa-demo-head .demo-label { color: var(--muted) }
+.adequa-demo-tabs {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1px; border-block: 1px solid var(--line); background: var(--line);
+}
+.adequa-demo-tabs button {
+  position: relative; min-height: 44px; padding: .55rem .28rem;
+  border: 0; color: var(--muted); background: var(--surface);
+  font-size: .94rem; font-weight: 620; line-height: 1.2;
+}
+.adequa-demo-tabs button:hover { color: var(--paper) }
+.adequa-demo-tabs button:focus-visible { z-index: 1; outline-offset: -3px }
+.adequa-demo-tabs button[aria-selected=true] { color: var(--paper); background: color-mix(in srgb, var(--surface), var(--accent) 12%) }
+.adequa-demo-tabs button[aria-selected=true]::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent);
+}
+.adequa-demo-panel { padding: .8rem clamp(.7rem, 2vw, 1.5rem) 1.1rem; color: var(--muted) }
+.adequa-demo-panel:focus-visible { outline-offset: -4px }
+.adequa-demo-fields {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem 1rem;
+  margin: .64rem 0 0;
+}
+.adequa-demo-fields div { padding-top: .4rem; border-top: 1px solid var(--line) }
+.adequa-demo-fields dt { font-size: .85rem; color: var(--muted) }
+.adequa-demo-fields dd { margin: 0; color: var(--paper); font-size: 1rem; font-weight: 640; overflow-wrap: anywhere }
+
+@media (max-width: 780px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 1.4rem }
+}
+@media (max-width: 520px) {
+  .diario-target { flex-direction: column; gap: .36rem; text-align: center }
+  .diario-presets button { padding-inline: .46rem }
+  .adequa-demo-tabs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .adequa-demo-fields { grid-template-columns: 1fr; gap: .4rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diario-demo { animation: demo-enter .38s var(--ui-ease-out) backwards }
+  .diario-meter { transition: --demo-progress .29s var(--ui-ease-out) }
+  .diario-presets button, .diario-check, .adequa-demo-tabs button { transition: background-color .16s, border-color .16s, color .16s }
+  .diario-reason, .adequa-demo-panel:not([hidden]) > * { animation: panel-enter .18s var(--ui-ease-out) backwards }
+
+  @keyframes demo-enter { from { opacity: .68; transform: translateY(8px) } }
+  @keyframes panel-enter { from { opacity: .55; transform: translateY(3px) } }
+}

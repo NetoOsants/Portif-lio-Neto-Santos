@@ -7,6 +7,7 @@ import Projects from './pages/Projects';
 import About from './pages/About';
 import GitHub from './pages/GitHub';
 import './style.css';
+import './demos.css';
 
 createRoot(document.getElementById('root')).render(
   h(React.StrictMode,null,h(ThemeProvider,null,h(BrowserRouter,null,
