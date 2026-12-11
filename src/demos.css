@@ -23,7 +23,7 @@
   box-shadow: 0 1.5rem 3rem #050d1a26;
   scroll-margin-top: 1rem;
 }
-.diario-demo[data-result=below] { --diario-state: #ffcb89 }
+.diario-demo:is([data-result=below],[data-result=limit]) { --diario-state: #ffcb89 }
 .diario-demo[data-result=empty] { --diario-state: var(--diario-muted) }
 .diario-demo :focus-visible { outline-color: var(--diario-accent) }
 
@@ -71,6 +71,7 @@
   color: var(--diario-fg); background: #101e2a;
 }
 .diario-form input { padding-right: 2.2rem; font-size: 1.22rem; font-variant-numeric: tabular-nums }
+.diario-form input[aria-invalid=true] { border-color: var(--diario-state) }
 .diario-form textarea { resize: vertical; min-height: 3rem; line-height: 1.18 }
 .diario-form textarea::placeholder { color: #a9bdc9 }
 .diario-presets { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem }
@@ -105,7 +106,7 @@
   min-block-size: 8.35rem; padding: .72rem .8rem;
   background: var(--diario-panel); border: 1px solid var(--diario-line); border-radius: .33rem;
 }
-.diario-demo[data-result=below] .diario-validation { border-color: #a97845; background: #35302e }
+.diario-demo:is([data-result=below],[data-result=limit]) .diario-validation { border-color: #a97845; background: #35302e }
 .diario-state { display: flex; gap: .38rem .58rem; flex-wrap: wrap; align-items: center; color: var(--diario-state) }
 .diario-state strong { font-weight: 680 }
 .diario-state-dot { width: .52rem; aspect-ratio: 1; border-radius: 50%; background: currentColor }
