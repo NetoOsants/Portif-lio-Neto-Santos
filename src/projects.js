@@ -2,7 +2,6 @@ export const projects = [
   {
     id: "transagua", name: "Transágua SGOC", area: "Operações de campo",
     summary: "Diário de obra e painel de contratos para registrar o serviço do dia e acompanhar a produção em campo.",
-    preview: "Painel e diário de obra",
     context: {
       challenge: "A equipe registra metragem, presença e abastecimento no diário de obra. A supervisão precisa consultar esses dados por contrato.",
       contribution: "Fiz o front-end do painel, do detalhe de cada contrato e do formulário do diário de obra.",
@@ -20,7 +19,6 @@ export const projects = [
   {
     id: "adequa", name: "Adequa LGPD", area: "Governança de dados",
     summary: "Telas para cadastrar processos, mapear como os dados circulam e acompanhar as metas de adequação à LGPD.",
-    preview: "Inventário e fluxos de dados",
     context: {
       challenge: "Cada processo reúne informações bem diferentes, como base legal, retenção e riscos. Quem revisa precisa saber onde encontrar cada informação.",
       contribution: "Fiz o front-end das telas de cadastro, fluxo de dados e acompanhamento das metas.",

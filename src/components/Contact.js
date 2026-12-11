@@ -8,5 +8,5 @@ export default function Contact() {
   return h("footer",{id:"contato",className:"site-end contact"},
     h("h2",null,"Contato"),
     h("address",null,links.map(([label,value,href])=>h("a",{href,key:label},
-      h("span",null,label),h("strong",null,value)))));
+      h("span",{className:"contact-label"},label),h("strong",null,value),h("span",{"aria-hidden":true},"↗")))));
 }

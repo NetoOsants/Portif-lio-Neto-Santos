@@ -12,22 +12,23 @@ function ProjectStage({project}) {
   const isWater = project.id === "transagua";
 
   React.useEffect(() => {
+    if (!canvas.current) return;
     const element = stage.current;
-    const surface = canvas.current ? createWaterSurface(canvas.current) : null;
+    const surface = createWaterSurface(canvas.current);
     water.current = surface;
+    let hasEntered = false;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.27 && !element.classList.contains("stage-in-view")) {
-        element.classList.add("stage-in-view");
-        surface?.enter();
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.27 && !hasEntered) {
+        hasEntered = true;
+        surface.enter();
       } else if (!entry.isIntersecting) {
-        element.classList.remove("stage-in-view");
-        surface?.stop();
+        surface.stop();
       }
     }, { threshold: [0, 0.27] });
     observer.observe(element);
     return () => {
       observer.disconnect();
-      surface?.destroy();
+      surface.destroy();
       water.current = null;
     };
   }, []);
@@ -55,7 +56,8 @@ function ProjectStage({project}) {
     h("div",{className:"stage-copy"},
       h("p",{className:"area"},project.area),
       h("h3",{id:project.id+"-titulo"},project.name),
-      h("p",{className:"summary"},project.summary),
+      h("p",{className:"summary"},project.summary)),
+    h("div",{className:"stage-interaction"},
       isWater
         ? h("button",{type:"button",className:"ripple-button",
           onClick:()=>water.current?.ripple(0.75,0.76,1.15)},"Criar ondas")
@@ -106,6 +108,24 @@ export default function CaseStudy({project}) {
   }
   return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
     h(ProjectStage,{project}),
+    h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
+    h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
+    h("div",{className:"exhibit"},
+      h("div",{className:"display",...touchHandlers},
+        h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
+          h("span",{className:"image-track",ref:trackRef},
+            h(Photo,{key:previousScreen[0],screen:previousScreen,alt:"","aria-hidden":true,decoding:"async",loading:"lazy"}),
+            h(Photo,{key:screen[0],screen,decoding:"async",loading:"lazy"}),
+            h(Photo,{key:nextScreen[0],screen:nextScreen,alt:"","aria-hidden":true,decoding:"async",loading:"lazy"})),
+          h("span",{className:"expand"},"Ampliar ⤢")))),
+    h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
+    h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
+      screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},
+        h(Photo,{screen:item,alt:"",loading:"lazy",decoding:"async"}),
+        h("span",null,item[1])))),
+    h("div",{className:"caption","aria-live":"polite"},
+      h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),
+      h("div",{key:screen[0],className:"caption-content"},h("h5",null,screen[2]),h("p",null,screen[3])))),
     h("dl", { className: "case-context", "aria-label": "Contexto do projeto" },
       h("div", null, h("dt", null, "O problema"), h("dd", null, project.context.challenge)),
       h("div", null, h("dt", null, "O que eu fiz"), h("dd", null, project.context.contribution)),
@@ -113,26 +133,7 @@ export default function CaseStudy({project}) {
         h("dd", null, project.context.decision,
           decisionScreen >= 0 && h("button", {
             type: "button", className: "case-screen-link", onClick: showDecisionScreen,
-          }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↓"))))),
-    h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
-    h("div",{className:"gallery-heading"},
-      h("h4",{id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
-      h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
-        project.screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},
-          h(Photo,{screen:item,alt:"",loading:"lazy",decoding:"async"}),
-          h("span",null,item[1]))))),
-    h("div",{className:"exhibit"},
-      h("div",{className:"display",...touchHandlers},
-        h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
-          h("span",{className:"image-track",ref:trackRef},
-            h(Photo,{key:previousScreen[0],screen:previousScreen,alt:"","aria-hidden":true,decoding:"async"}),
-            h(Photo,{key:screen[0],screen,decoding:"async"}),
-            h(Photo,{key:nextScreen[0],screen:nextScreen,alt:"","aria-hidden":true,decoding:"async"})),
-          h("span",{className:"expand"},"Ampliar ⤢")))),
-    h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
-    h("div",{className:"caption","aria-live":"polite"},
-      h("span",{className:"counter"},"Tela "+(index+1)+" de "+project.screens.length),
-      h("div",{key:screen[0],className:"caption-content"},h("h5",null,screen[2]),h("p",null,screen[3])))),
+          }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↑"))))),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,onKeyDown:handleViewerKeys},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),
         h("div",{className:"viewer-actions"},

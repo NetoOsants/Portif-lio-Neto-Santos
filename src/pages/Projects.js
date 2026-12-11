@@ -1,85 +1,46 @@
-import React, {createElement as h} from 'react';
+import {createElement as h, Fragment, useEffect} from 'react';
+import {Link} from 'react-router-dom';
 import CaseStudy from '../components/CaseStudy';
 import {projects} from '../projects';
 
-const pointerMotion = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-
-function tiltPreview(event) {
-  if (event.pointerType !== "mouse" || !pointerMotion.matches) return;
-  const card = event.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - .5;
-  const y = (event.clientY - rect.top) / rect.height - .5;
-  card.style.setProperty("--tilt-x", (-y * 7).toFixed(2) + "deg");
-  card.style.setProperty("--tilt-y", (x * 9).toFixed(2) + "deg");
-}
-
-function resetPreview(event) {
-  event.currentTarget.style.removeProperty("--tilt-x");
-  event.currentTarget.style.removeProperty("--tilt-y");
-}
-
 function Hero() {
-  return h("section", { className: "project-intro", "aria-labelledby": "nome" },
-    h("div", { className: "hero" },
-      h("div", { className: "intro" },
-        h("h1", { id: "nome" }, "Neto ", h("em", null, "Santos")),
-        h("p", { className: "role" }, "Engenharia de Software · CEUMA")),
-      h("div", { className: "hero-description" },
-        h("p", { className: "hero-statement" }, "Faço o front-end de sistemas usados para acompanhar obras e organizar dados."),
-        h("a", { className: "button", href: "#projetos" },
-          "Ver projetos", h("span", { "aria-hidden": true }, "↓")))),
-    h("nav", { className: "featured-projects", "aria-label": "Projetos em destaque" },
-      projects.map(project => h("a", {
-        className: "featured-project " + project.id,
-        key: project.id,
-        href: "#" + project.id,
-        "aria-label": "Ver estudo de caso de " + project.name,
-        onPointerMove: tiltPreview,
-        onPointerLeave: resetPreview,
-        onPointerCancel: resetPreview,
+  return h('section', {className:'hero', 'aria-labelledby':'nome'},
+    h('div', {className:'hero-copy'},
+      h('h1', {id:'nome'}, 'Neto ', h('span', null, 'Santos', h('span', {className:'hero-period', 'aria-hidden':true}, '.'))),
+      h('p', {className:'hero-role'}, 'Desenvolvedor front-end'),
+      h('p', {className:'hero-statement'}, 'Faço interfaces para acompanhar obras e organizar dados.'),
+      h('p', {className:'hero-education'}, 'Engenharia de Software · CEUMA'),
+      h('div', {className:'hero-actions'},
+        h('a', {className:'hero-primary', href:'#projetos'}, 'Ver projetos ', h('span', {'aria-hidden':true}, '↓')),
+        h(Link, {className:'hero-secondary', to:'/sobre'}, 'Sobre mim ', h('span', {'aria-hidden':true}, '↗')))),
+    h('nav', {className:'featured-projects', 'aria-label':'Projetos em destaque'},
+      projects.map(project => h('a', {
+        className:`featured-project ${project.id}`,
+        key:project.id, href:`#${project.id}`,
+        'aria-label':`Ver estudo de caso de ${project.name}`,
       },
-      h("span", { className: "featured-caption" },
-        h("span", { className: "featured-area" }, project.area),
-        h("strong", null, project.name),
-        h("span", { className: "featured-summary" }, project.preview)),
-      h("span", { className: "featured-screen" },
-        h("img", {
-          src: "/telas/" + project.screens[0][0] + ".webp",
-          alt: "",
-          decoding: "async",
-        })),
-      h("span", { className: "featured-action", "aria-hidden": true }, "Ver projeto →")))));
+        h('span', {className:'featured-caption'}, project.name, h('span', {'aria-hidden':true}, '↗')),
+        h('span', {className:'featured-screen'}, h('img', {
+          src:`/telas/${project.screens[0][0]}.webp`,
+          alt:'', decoding:'async',
+        }))))));
 }
-export default function Projects() {
-  const main = React.useRef(null);
-  React.useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("arrived");
-        observer.unobserve(entry.target);
-      }
-    }, {threshold: 0.16});
 
-    main.current.querySelectorAll(".exhibit").forEach(element => observer.observe(element));
-    const anchor = requestAnimationFrame(() => {
-      const target = document.getElementById(window.location.hash.slice(1));
-      target?.scrollIntoView({behavior:"instant"});
+export default function Projects() {
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
     });
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(anchor);
-    };
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  return h(React.Fragment,null,
-    h("a",{className:"skip",href:"#projetos"},"Pular para os projetos"),
-
-    h("main",{ref:main},h(Hero),
-      h("section",{id:"projetos","aria-labelledby":"estudos"},
-        h("div",{className:"study-nav"},h("h2",{id:"estudos"},"Estudos de caso"),h("nav",{"aria-label":"Ir para um estudo de caso"},
-          projects.map(project=>h("a",{className:project.id,key:project.id,href:"#"+project.id},project.name)))),
-        h("div",{className:"study-list"},projects.map(project=>h(CaseStudy,{key:project.id,project}))))));
+  return h(Fragment, null,
+    h('a', {className:'skip', href:'#projetos'}, 'Pular para os projetos'),
+    h('main', null, h(Hero),
+      h('section', {id:'projetos', 'aria-labelledby':'estudos'},
+        h('div', {className:'study-nav'},
+          h('h2', {id:'estudos'}, 'Projetos selecionados'),
+          h('nav', {'aria-label':'Ir para um estudo de caso'},
+            projects.map(({id, name}) => h('a', {key:id, href:`#${id}`}, name)))),
+        h('div', {className:'study-list'}, projects.map(project => h(CaseStudy, {key:project.id, project}))))));
 }
