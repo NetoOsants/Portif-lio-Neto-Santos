@@ -2,7 +2,7 @@
 
 [Visitar o portfólio na Vercel](https://portfolio-neto-santos.vercel.app/)
 
-Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do Adequa LGPD. No Transágua, mostro como o formulário do diário pede uma justificativa quando a produção fica abaixo da meta. No Adequa, mostro como as abas dividem o cadastro de processos por assunto. Os atalhos dos estudos abrem a captura correspondente na galeria, que também tem ampliação e navegação por toque.
+Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do Adequa LGPD. No Transágua, mostro como o formulário do diário pede uma justificativa quando a produção fica abaixo da meta. No Adequa, mostro como as abas dividem o cadastro de processos por assunto. As galerias mostram miniaturas, permitem navegar por toque e abrem a captura inteira, com ampliação para ler detalhes.
 
 ## Páginas e escopo
 
@@ -44,7 +44,7 @@ pnpm preview
 | src/contexts | ThemeContext compartilha o tema. O provedor lê a preferência inicial e salva alterações em localStorage. |
 | public | Capturas WebP e ícones das tecnologias, com a licença do Devicon. |
 
-React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. O CSS do projeto cuida da identidade visual e da animação do Adequa. No Transágua, Canvas 2D desenha a água e reage ao ponteiro. As animações respeitam a preferência de movimento reduzido.
+React 18 renderiza as páginas. React Router controla a navegação. Tailwind CSS estiliza os botões e os cartões e adapta a grade de repositórios à largura da tela. O CSS anima a troca de páginas, as prévias e o fluxo do Adequa. No Transágua, Canvas 2D desenha a água e reage ao ponteiro. As transições respeitam a preferência de movimento reduzido. A tipografia usa Source Sans 3 e Baskervville, com licenças em `src/assets/fontes`.
 
 A consulta é feita pelo navegador em [api.github.com/users/NetoOsants/repos](https://api.github.com/users/NetoOsants/repos?sort=updated&per_page=6). O acesso é público e sujeito ao limite de requisições do GitHub.
 

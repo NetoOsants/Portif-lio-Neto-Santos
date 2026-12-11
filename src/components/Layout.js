@@ -8,7 +8,7 @@ export default function Layout() {
   const {pathname} = useLocation();
   useEffect(() => {
     document.title = ({'/':'Projetos','/sobre':'Sobre mim','/github':'Meu GitHub'}[pathname] || 'Portfólio') + ' | Neto Santos';
-    if (!location.hash) window.scrollTo(0,0);
+    if (!location.hash) window.scrollTo({top:0, behavior:'instant'});
   },[pathname]);
   return h(Fragment,null,
     h('header',null,h(NavLink,{to:'/',className:'monogram','aria-label':'Neto Santos, início'},'NS'),
@@ -16,5 +16,6 @@ export default function Layout() {
         h(NavLink,{to:'/',end:true},'Projetos'),h(NavLink,{to:'/sobre'},'Sobre mim'),
         h(NavLink,{to:'/github'},'GitHub'),h('a',{href:'#contato'},'Contato')),
       h(Button,{onClick:toggleTheme,'aria-pressed':theme==='claro'},'Tema claro')),
-    h(Outlet),h(Contact));
+    h('div',{className:'page-content',key:pathname},h(Outlet)),
+    h(Contact));
 }

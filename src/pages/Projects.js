@@ -1,6 +1,24 @@
 import React, {createElement as h} from 'react';
 import CaseStudy from '../components/CaseStudy';
 import {projects} from '../projects';
+
+const pointerMotion = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+
+function tiltPreview(event) {
+  if (event.pointerType !== "mouse" || !pointerMotion.matches) return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - .5;
+  const y = (event.clientY - rect.top) / rect.height - .5;
+  card.style.setProperty("--tilt-x", (-y * 7).toFixed(2) + "deg");
+  card.style.setProperty("--tilt-y", (x * 9).toFixed(2) + "deg");
+}
+
+function resetPreview(event) {
+  event.currentTarget.style.removeProperty("--tilt-x");
+  event.currentTarget.style.removeProperty("--tilt-y");
+}
+
 function Hero() {
   return h("section", { className: "project-intro", "aria-labelledby": "nome" },
     h("div", { className: "hero" },
@@ -17,6 +35,9 @@ function Hero() {
         key: project.id,
         href: "#" + project.id,
         "aria-label": "Ver estudo de caso de " + project.name,
+        onPointerMove: tiltPreview,
+        onPointerLeave: resetPreview,
+        onPointerCancel: resetPreview,
       },
       h("span", { className: "featured-caption" },
         h("span", { className: "featured-area" }, project.area),
