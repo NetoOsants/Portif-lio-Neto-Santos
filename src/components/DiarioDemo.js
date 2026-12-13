@@ -50,7 +50,7 @@ export default function DiarioDemo() {
     h('div', {className:'diario-top'},
       h('div', null,
         h('p', {className:'demo-label'}, 'Transágua SGOC'),
-        h('h2', {id:'diario-demo-title'}, 'Diário de obra')),
+        h('h4', {id:'diario-demo-title'}, 'Diário de obra')),
       h('span', {className:'demo-mark'}, 'Demonstração')),
     h('form', {className:'diario-form', onSubmit:checkRecord},
       h('div', {className:'diario-controls'},
@@ -85,6 +85,6 @@ export default function DiarioDemo() {
             exceedsTarget ? limitMessage : 'Teste 5 m para ver como o diário pede a justificativa.')),
       h('div', {className:'diario-actions'},
         h('button', {className:'diario-check',type:'submit'}, 'Conferir diário'),
-        h('a', {href:'#transagua'}, 'Ver estudo de caso ', h('span', {'aria-hidden':true}, '↓'))),
+        h('a', {href:'#transagua-telas'}, 'Ver telas do projeto ↑')),
       h('p', {className:'diario-feedback',role:'status','data-kind':feedback?.kind}, feedback?.text)));
 }

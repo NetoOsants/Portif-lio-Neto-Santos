@@ -19,12 +19,12 @@ const tools = [
 
 export default function About() {
   return h(React.Fragment,null,
-    h("a",{className:"skip",href:"#perfil"},"Pular para o conteúdo"),
+
 
     h("main",{id:"perfil"},
       h("section",{className:"profile-intro","aria-labelledby":"perfil-titulo"},
         h("div",{className:"profile-description"},
-          h("h1",{id:"perfil-titulo"},"Sobre ",h("em",null,"mim")),
+          h("h1",{id:"perfil-titulo"},"Sobre mim"),
           h("p",{className:"profile-lead"},"Sou Neto Santos. Estudo Engenharia de Software no CEUMA e trabalhei no front-end de dois projetos para empresas, o Transágua SGOC e o Adequa LGPD."),
           h("p",{className:"profile-note"},"No Transágua, programei telas para o acompanhamento de obras. No Adequa, trabalhei no cadastro de processos e nos fluxos de dados."),
           h(Link,{className:"profile-link",to:"/#projetos"},"Conhecer meus projetos")),
@@ -34,7 +34,7 @@ export default function About() {
         h("h2",{id:"habilidades"},"O que faço e estudo"),
         h("ul",{className:"profile-skills"},skills.map(([title,description])=>
           h("li",{key:title},h("h3",null,title),h("p",null,description)))),
-        h("p",{className:"profile-certificates"},"Também tenho mais de dez certificados.")),
+        h("p",{className:"profile-certificates"},"Tenho mais de dez certificados.")),
       h("section",{className:"profile-section","aria-labelledby":"tecnologias"},
         h("h2",{id:"tecnologias"},"Tecnologias e ferramentas"),
         h("ul",{className:"tool-list"},tools.map(([label,icon])=>

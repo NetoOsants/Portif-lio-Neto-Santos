@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 import Projects from './pages/Projects';
 import About from './pages/About';
 import GitHub from './pages/GitHub';
+import '@fontsource-variable/space-grotesk';
 import './style.css';
 import './demos.css';
 

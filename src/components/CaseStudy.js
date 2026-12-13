@@ -1,5 +1,6 @@
 import React, {createElement as h} from 'react';
 import useGallerySwipe from '../hooks/useGallerySwipe';
+import DiarioDemo from './DiarioDemo';
 import AdequaDemo from './AdequaDemo';
 import {createWaterSurface} from './water';
 function Photo({screen, ...props}) {
@@ -22,6 +23,7 @@ function WaterStage({project}) {
         surface.enter();
       } else if (!entry.isIntersecting) {
         surface.stop();
+        hasEntered = false;
       }
     }, { threshold: [0, 0.27] });
     observer.observe(element);
@@ -48,7 +50,7 @@ function WaterStage({project}) {
       h("div",{className:"water-bands"},h("i"),h("i"),h("i"),h("i"),h("i")),
       h("canvas",{className:"water-canvas",ref:canvas})),
     h("div",{className:"stage-copy"},
-      h("p",{className:"area"},project.area),
+      h("p",{className:"area"},"01 / "+project.area),
       h("h3",{id:project.id+"-titulo"},project.name),
       h("p",{className:"summary"},project.summary)));
 }
@@ -80,6 +82,7 @@ export default function CaseStudy({project}) {
     setMagnified(false);
     imageViewport.current?.scrollTo(0, 0);
     dialog.current.showModal();
+    dialog.current.querySelector('.close-viewer').focus();
   }
 
   function handleViewerKeys(event) {
@@ -96,11 +99,12 @@ export default function CaseStudy({project}) {
   }
   return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
     project.id === "transagua" ? h(WaterStage,{project}) : h("div", {className:"adequa-intro"},
-      h("div", null, h("p", {className:"area"}, project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
+      h("div", null, h("p", {className:"area"}, "02 / "+project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
       h("p", {className:"summary"}, project.summary)),
-    project.id === "adequa" && h(AdequaDemo),
+
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
-    h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
+    h("div",{className:"gallery-bar"},h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
+      h("div",null,[-1,1].map(dir=>h("button",{type:"button",key:dir,"aria-label":(dir<0?"Tela anterior de ":"Próxima tela de ")+project.name,onClick:()=>advance(dir)},dir<0?"←":"→")))),
     h("div",{className:"exhibit"},
       h("div",{className:"display",...touchHandlers},
         h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
@@ -125,11 +129,14 @@ export default function CaseStudy({project}) {
           decisionScreen >= 0 && h("button", {
             type: "button", className: "case-screen-link", onClick: showDecisionScreen,
           }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↑"))))),
+    h("details",{className:"demo-drawer"},
+      h("summary",null, project.id==="transagua" ? "Testar o diário de obra" : "Explorar o cadastro",h("span",{"aria-hidden":true},"+")),
+      project.id==="transagua" ? h(DiarioDemo) : h(AdequaDemo)),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,onKeyDown:handleViewerKeys},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),
         h("div",{className:"viewer-actions"},
           h("button",{type:"button",className:"viewer-button",onClick:toggleMagnification},magnified ? "Ajustar à tela" : "Ver detalhes"),
-          h("button",{type:"button",className:"viewer-button",onClick:()=>dialog.current.close(),autoFocus:true},"Fechar"))),
+          h("button",{type:"button",className:"viewer-button close-viewer",onClick:()=>dialog.current.close()},"Fechar"))),
       h("div",{
         ref:imageViewport,className:magnified ? "zoom-image zoom-image-magnified" : "zoom-image",
         tabIndex:magnified ? 0 : undefined,role:"region","aria-label":"Captura de tela",

@@ -39,11 +39,11 @@
   letter-spacing: .008em;
 }
 .diario-top .demo-label { color: var(--diario-accent) }
-.diario-top h2, .adequa-demo-head h4 {
+.diario-top h4, .adequa-demo-head h4 {
   font: 400 clamp(1.65rem, 3.15vw, 2.8rem)/1.05 var(--display-type);
   letter-spacing: -.045em;
 }
-.diario-top h2 { margin-top: .25rem }
+.diario-top h4 { margin-top: .25rem }
 .demo-mark { color: var(--diario-muted) }
 
 .diario-form {
@@ -160,9 +160,7 @@
 .adequa-demo-fields dt { font-size: .85rem; color: var(--muted) }
 .adequa-demo-fields dd { margin: 0; color: var(--paper); font-size: 1rem; font-weight: 640; overflow-wrap: anywhere }
 
-@media (max-width: 780px) {
-  .hero { grid-template-columns: minmax(0,1fr); gap: 1.4rem }
-}
+
 @media (max-width: 520px) {
   .diario-target { flex-direction: column; gap: .36rem; text-align: center }
   .diario-presets button { padding-inline: .46rem }
@@ -176,5 +174,5 @@
   .diario-reason, .adequa-demo-panel:not([hidden]) > * { animation: panel-enter .18s var(--ui-ease-out) backwards }
 
   @keyframes demo-enter { from { opacity: .68; transform: translateY(8px) } }
-  @keyframes panel-enter { from { opacity: .55; transform: translateY(3px) } }
+  @keyframes panel-enter { from { transform: translateY(3px) } }
 }
