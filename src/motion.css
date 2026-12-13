@@ -49,8 +49,6 @@
   .study.arrived .exhibit {animation:uncover .76s .07s var(--ui-ease-out) backwards}
   .study.arrived .packet {animation:transmit 1.8s var(--delay) ease-out 2}
   .study.arrived .adequa-intro:hover .packet {animation-name:transmit-again}
-  .contact a span:last-child {transition:transform .25s var(--ui-ease-out)}
-  .contact a:is(:hover,:focus-visible) span:last-child {transform:translate(3px,-3px)}
   @keyframes dot-in {0%{transform:scale(.3) translateY(-1em)}65%{transform:scale(1.1)}}
   @keyframes lift {from {opacity:.4;transform:translateY(22px)}}
   @keyframes uncover {from {clip-path:inset(0 0 35%);transform:translateY(24px);opacity:.38}to{clip-path:inset(0)}}

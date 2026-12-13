@@ -1,6 +1,7 @@
 import {createElement as h, Fragment, useEffect, useRef} from 'react';
 import {Link} from 'react-router-dom';
 import CaseStudy from '../components/CaseStudy';
+import Tools from '../components/Tools';
 import Knot from '../components/Knot';
 import {projects} from '../projects';
 
@@ -48,7 +49,7 @@ export default function Projects() {
 
   return h(Fragment, null,
 
-    h('main', null, h(Hero),
+    h('main', null, h(Hero), h(Tools),
       h('section', {id:'projetos', 'aria-labelledby':'estudos'},
         h('div', {className:'study-nav'},
           h('h2', {id:'estudos'}, 'Projetos selecionados'),

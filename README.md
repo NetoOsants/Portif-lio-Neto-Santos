@@ -8,7 +8,9 @@ Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do 
 
 - [Projetos](https://portfolio-neto-santos.vercel.app/) abre com três formas programadas em Canvas. As setas transformam o nó de trevo em infinito ou órbita. O desenho acompanha o ponteiro e a rolagem. A preferência de movimento reduzido mantém a troca de formas instantânea. Em “Testar o diário de obra”, dá para simular o registro da equipe do Transágua. O estudo do Adequa inclui um cadastro de exemplo com abas navegáveis. As capturas originais aparecem nas galerias dos dois projetos.
 - [Sobre mim](https://portfolio-neto-santos.vercel.app/sobre) apresenta minha formação, habilidades, ferramentas e objetivo profissional.
-- [GitHub](https://portfolio-neto-santos.vercel.app/github) exibe até seis repositórios públicos recentes após o filtro da vitrine. O visitante pode abrir cada repositório, acessar o perfil e repetir a consulta em caso de falha.
+- [GitHub](https://portfolio-neto-santos.vercel.app/github) exibe até seis repositórios públicos recentes após o filtro da vitrine. Cada cartão mostra o assunto do projeto e o nome do repositório. Se a API falhar, uma seleção local de links continua disponível até o visitante repetir a consulta.
+
+A página inicial e o perfil compartilham a faixa de tecnologias. O rodapé reúne telefone, e-mail e GitHub. O botão de cópia informa se o navegador bloqueou a operação.
 
 ## O site em duas telas
 

@@ -50,7 +50,7 @@ export default function Layout() {
   },[pathname,hash]);
   return h(Fragment,null,
     h('a',{className:'skip',href:'#principal'},'Pular para o conteúdo'),
-    h('header',null,h(NavLink,{to:'/',className:'monogram','aria-label':'Neto Santos, início'},'NS',h('span',{'aria-hidden':true},'.')),
+    h('header',{id:'inicio'},h(NavLink,{to:'/',className:'monogram','aria-label':'Neto Santos, início'},'NS',h('span',{'aria-hidden':true},'.')),
       h('nav',{'aria-label':'Principal'},
         h(NavLink,{to:'/',end:true},'Projetos'),h(NavLink,{to:'/sobre'},'Sobre mim'),
         h(NavLink,{to:'/github'},'GitHub'),h('a',{href:'#contato'},'Contato')),

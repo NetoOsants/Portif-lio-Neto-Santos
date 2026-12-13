@@ -1,0 +1,146 @@
+/* Shared technology strip */
+.tool-list {
+  display:grid;grid-template-columns:repeat(6,1fr);list-style:none;
+  padding:clamp(1.3rem,3vw,2.25rem) 0;margin:0;border-block:1px solid var(--line);
+}
+.tool-list + #projetos {border-top:0}
+.tool-list li {
+  display:flex;justify-content:center;align-items:center;gap:.8rem;
+  font:580 clamp(1rem,1.5vw,1.3rem) var(--display-type);letter-spacing:-.035em;
+}
+.tool-list li + li {border-left:1px solid var(--line)}
+.tool-list img {object-fit:contain}
+.section-kicker {
+  display:flex;align-items:center;gap:.5rem;margin-bottom:1.2rem;
+  font:600 .84rem/1.4 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.09em;
+}
+.section-kicker::before {content:'';width:1.8rem;height:2px;background:var(--blue)}
+:is(.profile-intro,.repo-page) h1 span,.profile-section h2 span,.contact h2 span {color:var(--blue)}
+.profile-intro,.practice,.repo-intro,.contact {
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.6rem,6vw,6rem);padding-block:clamp(3rem,5vw,5rem);
+}
+
+/* Profile */
+.profile-lead {font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.32;max-width:33ch;margin:1.5rem 0 .95rem}
+.profile-note,.skills-list p,.ambition p:last-child {
+  color:var(--muted);max-width:54ch;font-size:clamp(1rem,1.38vw,1.15rem);line-height:1.48
+}
+.profile-facts {display:flex;align-items:center;gap:clamp(1.2rem,4vw,3rem);margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.profile-facts :is(p,a) {line-height:1.35;font-size:1rem}
+.profile-facts strong {display:block;font:600 clamp(2rem,3.1vw,3rem)/1.2 var(--display-type);letter-spacing:-.055em}
+.profile-facts svg {vertical-align:middle;margin-left:.25rem;color:var(--accent)}
+.profile-facts a:hover,.skills-list a:hover {color:var(--accent)}
+.profile-portrait {
+  position:relative;display:grid;place-items:center;margin:0 auto;
+  width:min(100%,35rem);aspect-ratio:1;background:radial-gradient(circle,#2c56ef2b 45%,transparent 70%);
+}
+.profile-portrait svg {position:absolute;inset:0;fill:none;stroke:var(--blue);opacity:.8;width:100%;stroke-width:.9}
+.profile-portrait img {
+  display:block;position:relative;width:73%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 8%;
+  border:6px solid var(--ink);
+}
+.practice {border-top:1px solid var(--line);align-items:start;grid-template-columns:.8fr 1.2fr}
+.practice h2,.ambition h2 {font-size:clamp(2.3rem,5.6vw,5rem);line-height:1;letter-spacing:-.07em}
+.skills-list {list-style:none;padding:0;margin:0}
+.skills-list li {display:flex;align-items:start;gap:clamp(1rem,2vw,1.7rem)}
+.skills-list li+li {border-top:1px solid var(--line);margin-top:1.35rem;padding-top:1.35rem}
+.skills-list svg,.ambition svg {color:var(--accent);flex-shrink:0}
+.skills-list h3 {font:600 1.35rem/1.2 var(--display-type);letter-spacing:-.04em;margin-bottom:.35rem}
+.skills-list a {display:inline-flex;align-items:center;gap:.45rem}
+.ambition {display:flex;align-items:center;gap:clamp(1.7rem,5vw,5rem);padding:clamp(3rem,6vw,6rem) 0}
+.ambition h2 {font-size:clamp(2rem,4.5vw,4.1rem);margin-bottom:.9rem}
+.ambition p:last-child {max-width:65ch}
+.ambition>svg {width:clamp(6rem,13vw,11rem);height:auto;padding:1.5%;stroke:var(--blue)}
+.ambition .section-kicker {margin-bottom:.6rem}
+
+/* Repositories */
+.repo-page {padding-bottom:clamp(3rem,6vw,5rem)}
+.repo-intro {grid-template-columns:1.2fr 1fr;gap:2rem}
+.repo-intro h1 {font-size:clamp(3.5rem,7.45vw,7rem)}
+.repo-intro .lead {margin:1.35rem 0;max-width:46ch}
+.profile-link,.copy-line button {
+  display:inline-flex;align-items:center;gap:.7rem;font-weight:600;border-radius:3rem;
+  min-height:48px;padding:.6rem 1.3rem;color:white;background:#325dee;border:0;
+}
+.profile-link:hover,.copy-line button:hover {background:#244cdd}
+.branch-art {
+  display:block;width:100%;stroke:var(--blue);background:radial-gradient(var(--line) 1px,transparent 1.4px) center/16px 16px;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent);
+}
+.branch-art circle {fill:var(--ink)}
+.branch-art circle:nth-of-type(3) {fill:var(--blue);stroke:var(--accent)}
+.branch-flash {stroke:var(--accent);stroke-dasharray:12 105;stroke-dashoffset:12;stroke-width:4}
+#repos-title {font-size:clamp(1.55rem,2.6vw,2.4rem);padding-top:2.4rem;border-top:1px solid var(--line)}
+.repo-card {position:relative;overflow-wrap:anywhere;padding:clamp(1.2rem,2.3vw,2rem);border-radius:.75rem}
+.repo-meta,.repo-foot,.repo-foot span,.repo-error {display:flex;align-items:center;gap:.6rem}
+.repo-meta {color:var(--accent);font:.84rem var(--mono)}
+.repo-meta svg {flex:none}
+.repo-card h2 {font-size:clamp(1.32rem,2.1vw,1.98rem);letter-spacing:-.045em;line-height:1.13;margin-top:.7rem;padding-right:2rem}
+.repo-card h2 svg {position:absolute;right:1.4rem;top:1.5rem;color:var(--muted)}
+.repo-card a::after {content:"";position:absolute;inset:0;border-radius:.75rem}
+.repo-card:has(a:is(:hover,:focus-visible)) {border-color:var(--accent)}
+.repo-card p {font-size:1.04rem;line-height:1.4;margin-bottom:.8rem;max-width:51ch;color:var(--muted)}
+.repo-foot {margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line);font-size:.9rem;justify-content:space-between;flex-wrap:wrap}
+.repo-foot time {color:var(--muted)}
+.repo-foot span::before {content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
+.repo-error {flex-wrap:wrap;margin-top:1rem;justify-content:space-between}
+
+/* Contact */
+.contact {border-top:1px solid var(--line);padding-bottom:1.25rem;row-gap:2rem;scroll-margin-top:1rem}
+.contact-intro {min-width:0}
+.contact h2 {font-size:clamp(3.4rem,7vw,6.7rem);letter-spacing:-.075em;line-height:.92;max-width:10ch}
+.contact-wave {display:block;width:100%;margin-top:.8rem;stroke:var(--blue);stroke-width:1.25;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent)}
+.contact address {font-style:normal}
+.contact address a {display:flex;align-items:center;gap:clamp(.8rem,2vw,1.5rem);border-bottom:1px solid var(--line);padding:1.15rem .35rem}
+.contact address a svg {flex:none;color:var(--accent)}
+.contact address a svg:last-child {margin-left:auto}
+.contact address strong {display:block;font:570 clamp(1.1rem,2vw,1.7rem) var(--display-type);letter-spacing:-.045em;overflow-wrap:anywhere}
+.contact address span {color:var(--muted);font-size:.95rem}
+.contact address a:hover strong,.sign-off a:hover {color:var(--accent)}
+.copy-line,.sign-off,.sign-off a {display:flex;align-items:center;gap:.7rem}
+.copy-line {margin-top:1.5rem}
+.copy-line button {flex:none}
+.copy-line span {font-size:.93rem;color:var(--accent)}
+.sign-off {grid-column:1/-1;border-top:1px solid var(--line);padding-top:.8rem;justify-content:space-between}
+.sign-off span {font:620 1.22rem var(--display-type);letter-spacing:-.04em}
+.sign-off a {min-height:44px;color:var(--muted)}
+
+@media(max-width:900px) {
+  .tool-list {grid-template-columns:repeat(3,1fr);row-gap:1.35rem}
+  .tool-list li:nth-child(4) {border:0}
+  .profile-intro,.contact {column-gap:1.4rem}
+  .repo-meta {max-width:calc(100% - 2rem);font-size:.77rem}
+}
+@media(max-width:700px) {
+  .profile-intro,.practice,.repo-intro,.contact {grid-template-columns:minmax(0,1fr);padding-top:2.25rem}
+  .profile-portrait {width:min(93%,22rem)}
+  .profile-description {display:contents}
+  .profile-intro {gap:1rem}
+  .profile-description .section-kicker {margin-bottom:0}
+  .profile-portrait {grid-row:3}
+  .profile-lead {margin:0}
+  .profile-facts {margin-top:.25rem}
+  .practice h2 br {display:none}
+  .ambition {align-items:start;gap:.75rem;flex-direction:column}
+  .ambition>svg {width:3.25rem;padding:0}
+  .branch-art {max-width:24rem;justify-self:center}
+  .repo-intro {padding-bottom:2rem;gap:1rem}
+  .contact h2 {font-size:clamp(3.25rem,14vw,5.5rem)}
+  .contact-wave {margin-top:.4rem;max-width:28rem}
+  .contact {row-gap:1rem}
+  .copy-line button {padding-inline:.95rem}
+  .tool-list li {flex-direction:column;gap:.45rem;font-size:.93rem}
+  .tool-list img {width:28px;height:28px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .profile-portrait svg {animation:ring-enter 2.2s var(--ui-ease-out)}
+  .branch-flash {animation:branch-run 1.9s ease-out 2}
+  .contact.arrived .contact-wave {animation:wave-draw 1.8s var(--ui-ease-out)}
+  .tool-list img,.repo-card h2 svg,.repo-card,.sign-off svg,.contact address svg:last-child {transition:transform .25s var(--ui-ease-out),border-color .2s}
+  .repo-card:has(a:is(:hover,:focus-visible)) h2 svg,.contact address a:hover svg:last-child {transform:translate(3px,-3px)}
+  .sign-off a:hover svg,.tool-list li:hover img {transform:translateY(-4px)}
+  @keyframes ring-enter {from {transform:scale(.82) rotate(-65deg);opacity:.2}}
+  @keyframes branch-run {to{stroke-dashoffset:-105}}
+  @keyframes wave-draw {from{stroke-dasharray:0 1100}to{stroke-dasharray:1100 1100}}
+}
