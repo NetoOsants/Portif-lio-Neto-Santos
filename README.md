@@ -2,11 +2,11 @@
 
 [Visitar o portfólio na Vercel](https://portfolio-neto-santos.vercel.app/)
 
-Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do Adequa LGPD. No Transágua, mostro como o formulário do diário pede uma justificativa quando a produção fica abaixo da meta. No Adequa, mostro como as abas dividem o cadastro de processos por assunto. As galerias mostram miniaturas, permitem navegar por toque e abrem a captura inteira, com ampliação para ler detalhes.
+Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua SGOC e do Adequa LGPD. No Transágua, mostro como o formulário do diário pede uma justificativa quando a produção fica abaixo da meta. No Adequa, mostro como as abas dividem o cadastro de processos por assunto. Cada projeto alterna entre uma galeria e uma demonstração. Dá para deslizar entre as capturas, ampliar os detalhes e voltar à mesma tela depois de testar a interface.
 
 ## Páginas e escopo
 
-- [Projetos](https://portfolio-neto-santos.vercel.app/) abre com três formas programadas em Canvas. As setas transformam o nó de trevo em infinito ou órbita. O desenho acompanha o ponteiro e a rolagem. A preferência de movimento reduzido mantém a troca de formas instantânea. Em “Testar o diário de obra”, dá para simular o registro da equipe do Transágua. O estudo do Adequa inclui um cadastro de exemplo com abas navegáveis. As capturas originais aparecem nas galerias dos dois projetos.
+- [Projetos](https://portfolio-neto-santos.vercel.app/) abre com três formas programadas em Canvas. As setas transformam o nó de trevo em infinito ou órbita. O desenho acompanha o ponteiro e a rolagem. A preferência de movimento reduzido mantém a troca de formas instantânea. Em [Testar o diário de obra](https://portfolio-neto-santos.vercel.app/#diario-demo), dá para simular o registro da equipe do Transágua. O estudo do Adequa inclui um [cadastro de exemplo](https://portfolio-neto-santos.vercel.app/#adequa-demo) com abas navegáveis. As capturas originais aparecem nas galerias dos dois projetos.
 - [Sobre mim](https://portfolio-neto-santos.vercel.app/sobre) apresenta minha formação e duas decisões de interface. Os links abrem o diário e o cadastro diretamente nos projetos.
 - [GitHub](https://portfolio-neto-santos.vercel.app/github) permite variar a quantidade de pontos da curva que desenha o nó da abertura. A lista abaixo mostra até seis repositórios recentes com nome e descrição. Se a API falhar, uma seleção local de links continua disponível até o visitante repetir a consulta.
 
@@ -50,7 +50,7 @@ React 18 renderiza as páginas. React Router 7 controla a navegação. Tailwind 
 
 Na galeria, a captura acompanha o dedo com `transform`. O React atualiza a seleção quando o gesto termina, considerando a distância e a velocidade do deslize. A ampliação usa `<dialog>` para manter o foco no visor e devolvê-lo ao botão ao fechar.
 
-A consulta é feita pelo navegador em [api.github.com/users/NetoOsants/repos](https://api.github.com/users/NetoOsants/repos?sort=updated&per_page=12). O acesso é público e sujeito ao limite de requisições do GitHub.
+A consulta é feita pelo navegador em [api.github.com/users/NetoOsants/repos](https://api.github.com/users/NetoOsants/repos?sort=updated&per_page=12). O acesso é público e sujeito ao limite de requisições do GitHub. A aplicação reutiliza a resposta na mesma aba por cinco minutos. Se a consulta demorar mais de sete segundos, o site exibe uma seleção local e permite tentar de novo.
 
 ## Publicação e verificação
 

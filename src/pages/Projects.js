@@ -32,7 +32,7 @@ function Hero() {
       h('h1', {id:'nome', 'aria-label':'Neto Santos'},
         h('span', {className:'hero-line'}, 'Neto '),
         h('span', {className:'hero-line'}, 'Santos', h('span', {className:'hero-period', 'aria-hidden':true}, '.'))),
-      h('p', {className:'hero-statement'}, 'Estudo Engenharia de Software no CEUMA. Fiz o front-end do Transágua e do Adequa.'),
+      h('p', {className:'hero-statement'}, 'Estudo Engenharia de Software no CEUMA. Desenvolvi interfaces para gestão de obras e proteção de dados.'),
       h('div', {className:'hero-actions'},
         h('a', {className:'hero-primary', href:'#projetos'}, 'Ver projetos ', h('span', {'aria-hidden':true}, '↓')),
         h(Link, {className:'hero-secondary', to:'/sobre'}, 'Sobre mim ', h('span', {'aria-hidden':true}, '↗')))),
@@ -41,16 +41,10 @@ function Hero() {
 
 export default function Projects() {
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const target=document.getElementById(window.location.hash.slice(1));
-      const drawer=target?.closest('details');
-      if (drawer) {
-        drawer.open=true;
-        drawer.querySelector('summary').focus({preventScroll:true});
-      }
-      (drawer || target)?.scrollIntoView({behavior:'instant'});
-    });
-    return () => cancelAnimationFrame(frame);
+    // Native anchors handle clicks. On entry React mounts the targets after navigation.
+    const target = window.location.hash.slice(1);
+    if (!target || projects.some(project => target === project.demoId)) return;
+    document.getElementById(target)?.scrollIntoView({behavior:'instant'});
   }, []);
 
   return h(Fragment, null,

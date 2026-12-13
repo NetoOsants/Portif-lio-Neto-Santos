@@ -1,14 +1,9 @@
 export const projects = [
   {
     id: "transagua", name: "Transágua SGOC", area: "Operações de campo",
-    summary: "Diário de obra e painel de contratos para registrar o serviço do dia e acompanhar a produção em campo.",
-    context: {
-      challenge: "A equipe registra metragem, presença e abastecimento no diário de obra. A supervisão precisa consultar esses dados por contrato.",
-      contribution: "Fiz o front-end do painel, do detalhe de cada contrato e do formulário do diário de obra.",
-      decision: "Quando a metragem fica abaixo da meta, o diário pede uma justificativa logo depois do valor informado.",
-      screen: "justificativa",
-      screenLabel: "Ver a justificativa no diário",
-    },
+    demoId: "diario-demo", demoLabel: "Testar o diário de obra",
+    summary: "No canteiro, a equipe registra o serviço do dia. Na supervisão, os dados viram indicadores por contrato. Desenvolvi o front-end das duas etapas.",
+    prompt: "A meta é de 6,25 m. O que muda no diário se a equipe registrar 5 m?",
     screens: [
       ["visao-geral","Visão geral","Painel de operações","O painel mostra contratos ativos, diários recebidos e o andamento das obras."],
       ["contrato","Contrato","Acompanhamento da obra MA-3","A tela mostra 20 metros realizados de uma meta de 200. Também reúne combustível, ocorrências e diários da obra."],
@@ -18,14 +13,9 @@ export const projects = [
   },
   {
     id: "adequa", name: "Adequa LGPD", area: "Governança de dados",
-    summary: "Telas para cadastrar processos, mapear como os dados circulam e acompanhar as metas de adequação à LGPD.",
-    context: {
-      challenge: "Cada processo reúne informações bem diferentes, como base legal, retenção e riscos. Quem revisa precisa saber onde encontrar cada informação.",
-      contribution: "Fiz o front-end das telas de cadastro, fluxo de dados e acompanhamento das metas.",
-      decision: "O cadastro abre nos dados do processo. As outras abas separam assuntos que costumam ser revisados em momentos diferentes.",
-      screen: "cadastro",
-      screenLabel: "Ver as abas do cadastro",
-    },
+    demoId: "adequa-demo", demoLabel: "Explorar o cadastro",
+    summary: "Para facilitar a revisão de processos, organizei o cadastro em abas por assunto. Também desenvolvi as telas de fluxo de dados e de metas.",
+    prompt: "Como conferir quem tem acesso aos dados sem percorrer o cadastro inteiro?",
     screens: [
       ["cadastro","Cadastro","Dados do processo","A primeira aba reúne os campos de área responsável, titulares, base legal, retenção e compartilhamento."],
       ["fluxo","Fluxo de dados","Ficha do fluxo","A ficha registra para que os dados são usados, de onde vêm e quem é responsável por eles."],

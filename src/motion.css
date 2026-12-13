@@ -12,10 +12,10 @@
 }
 .knot button:is(:hover,:focus-visible) {border-color:var(--accent);color:var(--accent)}
 .knot button:active {background:var(--surface)}
-.adequa-intro {position:relative;isolation:isolate;overflow:hidden}
+
 .circuit {
-  position:absolute;right:-8%;top:0;height:100%;width:auto;z-index:-1;
-  stroke:#7ca0ff;stroke-width:1;opacity:.75;mask-image:linear-gradient(90deg,transparent 20%,#000 90%);
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  stroke:#9bb9ff;stroke-width:.55;
 }
 .circuit path:not(.packet) {opacity:.42}
 .circuit circle {fill:#9bcaff}
@@ -43,12 +43,12 @@
   .hero-statement,.hero-actions,.knot figcaption {animation:lift .65s var(--ui-ease-out) backwards}
   .hero-actions {animation-delay:.1s}
   .knot figcaption {animation-delay:.28s}
-  .study.arrived :is(.project-stage,.adequa-intro),.profile-section.arrived h2,.site-end.arrived h2 {
+  .study.arrived .case-intro,.profile-section.arrived h2,.site-end.arrived h2 {
     animation:lift .62s var(--ui-ease-out) backwards
   }
   .study.arrived .exhibit {animation:uncover .76s .07s var(--ui-ease-out) backwards}
   .study.arrived .packet {animation:transmit 1.8s var(--delay) ease-out 2}
-  .study.arrived .adequa-intro:hover .packet {animation-name:transmit-again}
+  .study.arrived .exhibit:hover .packet {animation-name:transmit-again}
   @keyframes dot-in {0%{transform:scale(.3) translateY(-1em)}65%{transform:scale(1.1)}}
   @keyframes lift {from {opacity:.4;transform:translateY(22px)}}
   @keyframes uncover {from {clip-path:inset(0 0 35%);transform:translateY(24px);opacity:.38}to{clip-path:inset(0)}}
@@ -85,19 +85,19 @@
   .orbit {inset:1%}
 }
 
-.area,.gallery-title,.expand {display:flex;align-items:center;gap:.6rem}
+.area,.expand {display:flex;align-items:center;gap:.6rem}
 .project-mark {width:2.65rem;height:2.65rem;flex:none}
 .gallery-bar button {display:grid;place-items:center}
-.demo-drawer summary svg {flex:none}
+
 .fill-water {opacity:.8}
 @media(prefers-reduced-motion:no-preference) {
   .arrived .fill-water {animation:fill-drop 1.45s .12s var(--ui-ease-out) backwards}
   .arrived .review-check {stroke-dasharray:1;animation:check-review .7s .28s var(--ui-ease-out) backwards}
   @keyframes fill-drop {from{transform:translate(-24px,20px)}}
   @keyframes check-review {from{stroke-dashoffset:1}}
-  .gallery-bar button svg,.expand svg,.demo-drawer summary svg {transition:transform .22s var(--ui-ease-out)}
+  .gallery-bar button svg,.expand svg {transition:transform .22s var(--ui-ease-out)}
   .gallery-bar button:first-child:hover svg {transform:translateX(-3px)}
   .gallery-bar button:last-child:hover svg {transform:translateX(3px)}
   .image-button:hover .expand svg {transform:scale(1.16)}
-  .demo-drawer[open] summary svg {transform:translateY(-2px) rotate(-8deg)}
+
 }

@@ -17,10 +17,16 @@ export default function useGallerySwipe(index, advance) {
   const gesture = useRef(null);
   const release = useRef(null);
   const dragged = useRef(false);
+  const previousIndex = useRef(index);
 
   useLayoutEffect(() => {
-    const {position = 0, speed} = release.current ?? {};
-    settleTrack(trackRef.current, position, speed);
+    const track = trackRef.current;
+    // A swipe already has momentum. Buttons get a short directional entrance.
+    const delta = index - previousIndex.current;
+    previousIndex.current = index;
+    const direction = Math.abs(delta) > 1 ? -Math.sign(delta) : Math.sign(delta);
+    const {position = direction * 22, speed} = release.current ?? {};
+    settleTrack(track, position, speed);
     release.current = null;
   }, [index]);
 

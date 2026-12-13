@@ -129,12 +129,19 @@ export default function Knot() {
       targetY=((e.clientY-box.top)/box.height-.5)*-.9;
       schedule();
     }
-    const size=new ResizeObserver(()=>{
-      const ratio=Math.min(2,window.devicePixelRatio);
-      canvas.width=canvas.clientWidth*ratio;
-      canvas.height=canvas.clientHeight*ratio;
-      schedule();
-    });
+    function repaint() {
+      // Changing the drawing buffer clears it, even when assigned the same size.
+      const ratio = Math.min(2, window.devicePixelRatio);
+      const width = Math.round(canvas.clientWidth * ratio);
+      const height = Math.round(canvas.clientHeight * ratio);
+      if (width !== canvas.width) canvas.width = width;
+      if (height !== canvas.height) canvas.height = height;
+      if (!visible) return;
+      cancelAnimationFrame(frame);
+      draw(performance.now());
+    }
+    const size = new ResizeObserver(repaint);
+    canvas.addEventListener('contextrestored', repaint);
     const observer=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
       onScroll();
@@ -152,6 +159,7 @@ export default function Knot() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       size.disconnect();
+      canvas.removeEventListener('contextrestored', repaint);
       canvas.removeEventListener('pointermove',move);
       canvas.removeEventListener('pointerleave',reset);
       canvas.removeEventListener('pointercancel',reset);

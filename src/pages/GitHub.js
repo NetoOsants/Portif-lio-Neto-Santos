@@ -25,7 +25,7 @@ function Repository({repo}) {
       h('span',{className:'repo-name'},repo.name)),
     h('p',null,description || repo.language || 'Repositório público'),
     h('div',{className:'repo-foot'},
-      repo.updated_at && h('time',{dateTime:repo.updated_at},date.format(new Date(repo.updated_at))),
+      Number.isFinite(Date.parse(repo.updated_at)) && h('time',{dateTime:repo.updated_at},date.format(new Date(repo.updated_at))),
       h(ArrowUpRight,{size:24})));
 }
 
@@ -49,6 +49,6 @@ export default function GitHub() {
       status==='loading' ? h('p',{className:'lead'},'Consultando o GitHub…') :
       list.length ? list.map(repo=>h(Repository,{key:repo.id,repo})) : h('p',null,'Nenhum repositório público disponível.'),
       failed && h('div',{className:'repo-error'},
-        h('p',null,'Seleção salva. O GitHub está indisponível para esta consulta.'),
+        h('p',null,'Não consegui atualizar a lista. Enquanto isso, você pode abrir estes seis projetos.'),
         h(Button,{onClick:retry},'Tentar de novo'))));
 }

@@ -56,7 +56,7 @@ export default function DiarioDemo() {
       h('div', {className:'diario-controls'},
         h('label', {htmlFor:'diario-amount'}, 'Metragem executada'),
         h('div', {className:'diario-input'},
-          h('input', {id:'diario-amount',ref:amountInput,type:'text',inputMode:'decimal',required:true,pattern:decimalPattern,
+          h('input', {id:'diario-amount',ref:amountInput,type:'text',name:'metragem',autoComplete:'off',inputMode:'decimal',required:true,pattern:decimalPattern,
             'aria-invalid':exceedsTarget || undefined,'aria-describedby':exceedsTarget ? 'diario-limit' : undefined,
             title:'Informe a metragem com até duas casas decimais.',value:amount,onChange:event=>changeAmount(event.target.value)}),
           h('span', {'aria-hidden':true}, 'm')),
@@ -77,14 +77,13 @@ export default function DiarioDemo() {
           belowTarget && h('span', {className:'diario-remaining'}, `Faltam ${format.format(dailyTarget - parsed)} m`)),
         belowTarget ? h('div', {className:'diario-reason'},
           h('label', {htmlFor:'diario-reason'}, 'Justificativa obrigatória'),
-          h('textarea', {id:'diario-reason',ref:reasonInput,required:true,rows:2,value:reason,
+          h('textarea', {id:'diario-reason',name:'justificativa',autoComplete:'off',ref:reasonInput,required:true,rows:2,value:reason,
             'aria-invalid':feedback?.kind==='error' || undefined,
             placeholder:'Ex. A chuva interrompeu o serviço.',
             onChange:event=>{setReason(event.target.value);setFeedback(null);}})) :
           h('p', {className:'diario-instruction',id:exceedsTarget ? 'diario-limit' : undefined},
             exceedsTarget ? limitMessage : 'Teste 5 m para ver como o diário pede a justificativa.')),
       h('div', {className:'diario-actions'},
-        h('button', {className:'diario-check',type:'submit'}, 'Conferir diário'),
-        h('a', {href:'#transagua-telas'}, 'Ver telas do projeto ↑')),
+        h('button', {className:'diario-check',type:'submit'}, 'Conferir diário')),
       h('p', {className:'diario-feedback',role:'status','data-kind':feedback?.kind}, feedback?.text)));
 }
