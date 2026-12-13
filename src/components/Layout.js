@@ -36,7 +36,7 @@ export default function Layout() {
         observer.unobserve(entry.target);
       }
     },{rootMargin:'0px 0px -6%'});
-    const sections=document.querySelectorAll('.study, .profile-section, .site-end');
+    const sections=document.querySelectorAll('.study, .profile-section, .site-end, .tool-list');
     sections.forEach(section=>observer.observe(section));
     return ()=>observer.disconnect();
   },[pathname]);

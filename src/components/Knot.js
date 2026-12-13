@@ -9,8 +9,13 @@ const curves = [
 ];
 
 // Precompute the positions. Blend from the current shape even on rapid clicks.
+export function sampleCurve(count,index=0) {
+  const {point}=curves[index];
+  return Array.from({length:count},(_,i)=>point(tau*i/count));
+}
+
 function sample(count) {
-  return curves.map(({point})=>Array.from({length:count},(_,i)=>point(tau*i/count)));
+  return curves.map((_,index)=>sampleCurve(count,index));
 }
 
 function palette(ctx) {

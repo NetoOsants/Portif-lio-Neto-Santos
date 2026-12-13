@@ -84,3 +84,20 @@
 @media(max-width:680px) {
   .orbit {inset:1%}
 }
+
+.area,.gallery-title,.expand {display:flex;align-items:center;gap:.6rem}
+.project-mark {width:2.65rem;height:2.65rem;flex:none}
+.gallery-bar button {display:grid;place-items:center}
+.demo-drawer summary svg {flex:none}
+.fill-water {opacity:.8}
+@media(prefers-reduced-motion:no-preference) {
+  .arrived .fill-water {animation:fill-drop 1.45s .12s var(--ui-ease-out) backwards}
+  .arrived .review-check {stroke-dasharray:1;animation:check-review .7s .28s var(--ui-ease-out) backwards}
+  @keyframes fill-drop {from{transform:translate(-24px,20px)}}
+  @keyframes check-review {from{stroke-dashoffset:1}}
+  .gallery-bar button svg,.expand svg,.demo-drawer summary svg {transition:transform .22s var(--ui-ease-out)}
+  .gallery-bar button:first-child:hover svg {transform:translateX(-3px)}
+  .gallery-bar button:last-child:hover svg {transform:translateX(3px)}
+  .image-button:hover .expand svg {transform:scale(1.16)}
+  .demo-drawer[open] summary svg {transform:translateY(-2px) rotate(-8deg)}
+}

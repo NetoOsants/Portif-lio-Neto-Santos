@@ -1,4 +1,6 @@
 import React, {createElement as h} from 'react';
+import {ClipboardList, FileSearch, Scan, Images, ArrowLeft, ArrowRight} from 'lucide-react';
+import ProjectMark from './ProjectMark';
 import useGallerySwipe from '../hooks/useGallerySwipe';
 import DiarioDemo from './DiarioDemo';
 import AdequaDemo from './AdequaDemo';
@@ -50,7 +52,7 @@ function WaterStage({project}) {
       h("div",{className:"water-bands"},h("i"),h("i"),h("i"),h("i"),h("i")),
       h("canvas",{className:"water-canvas",ref:canvas})),
     h("div",{className:"stage-copy"},
-      h("p",{className:"area"},"01 / "+project.area),
+      h("p",{className:"area"},h(ProjectMark,{water:true}),project.area),
       h("h3",{id:project.id+"-titulo"},project.name),
       h("p",{className:"summary"},project.summary)));
 }
@@ -104,12 +106,12 @@ export default function CaseStudy({project}) {
           h("path",{d:"M0 138H52L118 72V34L154 -2H235"}),
           h("circle",{cx:118,cy:34,r:3}),
           h("path",{className:"packet",d:"M0 138H52L118 72V34L154 -2H235",style:{"--delay":i*.12+"s"}})))) ,
-      h("div", null, h("p", {className:"area"}, "02 / "+project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
+      h("div", null, h("p",{className:"area"},h(ProjectMark),project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
       h("p", {className:"summary"}, project.summary)),
 
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
-    h("div",{className:"gallery-bar"},h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
-      h("div",null,[-1,1].map(dir=>h("button",{type:"button",key:dir,"aria-label":(dir<0?"Tela anterior de ":"Próxima tela de ")+project.name,onClick:()=>advance(dir)},dir<0?"←":"→")))),
+    h("div",{className:"gallery-bar"},h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},h(Images,{size:18}),"Telas do projeto"),
+      h("div",null,[-1,1].map(dir=>h("button",{type:"button",key:dir,"aria-label":(dir<0?"Tela anterior de ":"Próxima tela de ")+project.name,onClick:()=>advance(dir)},h(dir<0?ArrowLeft:ArrowRight,{size:22}))))),
     h("div",{className:"exhibit",onPointerMove:event=>{
       if (event.pointerType!=="mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const box=event.currentTarget.getBoundingClientRect();
@@ -121,7 +123,7 @@ export default function CaseStudy({project}) {
             h(Photo,{key:previousScreen[0],screen:previousScreen,alt:"","aria-hidden":true,decoding:"async",loading:"lazy"}),
             h(Photo,{key:screen[0],screen,decoding:"async",loading:"lazy"}),
             h(Photo,{key:nextScreen[0],screen:nextScreen,alt:"","aria-hidden":true,decoding:"async",loading:"lazy"})),
-          h("span",{className:"expand"},"Ampliar ⤢")))),
+          h("span",{className:"expand"},h(Scan,{size:16}),"Ampliar")))),
     h("p",{className:"swipe-hint"},"Deslize a imagem para trocar de tela"),
     h("div",{className:"screen-list",role:"group","aria-label":"Telas de " + project.name},
       screens.map((item,i)=>h("button",{type:"button",key:item[0],className:"screen-item","aria-pressed":index===i,onClick:()=>setIndex(i)},
@@ -139,7 +141,7 @@ export default function CaseStudy({project}) {
             type: "button", className: "case-screen-link", onClick: showDecisionScreen,
           }, project.context.screenLabel, h("span", { "aria-hidden": true }, " ↑"))))),
     h("details",{className:"demo-drawer"},
-      h("summary",null, project.id==="transagua" ? "Testar o diário de obra" : "Explorar o cadastro",h("span",{"aria-hidden":true},"+")),
+      h("summary",null, h(project.id==="transagua"?ClipboardList:FileSearch,{size:22}),project.id==="transagua" ? "Testar o diário de obra" : "Explorar o cadastro",h("span",{"aria-hidden":true},"+")),
       project.id==="transagua" ? h(DiarioDemo) : h(AdequaDemo)),
     h("dialog",{ref:dialog,className:"lightbox","aria-label":"Galeria ampliada de "+project.name,onKeyDown:handleViewerKeys},
       h("div",{className:"viewer-bar"},h("strong",null,project.name),

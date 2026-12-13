@@ -262,7 +262,7 @@ h2 { font: 620 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
     @keyframes scroll-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
   }
 }
-.theme-button,.repo-card {color:var(--paper);background:var(--surface);border-color:var(--line)}
+.theme-button {color:var(--paper);background:var(--surface);border-color:var(--line)}
 .theme-button { min-height: 44px; border-radius: .25rem; background: transparent }
 .theme-button:hover { border-color: var(--accent) }
 :root[data-theme=claro] {
@@ -283,9 +283,9 @@ h2 { font: 620 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
 .study-nav a span {color:var(--accent)}
 .demo-drawer {grid-area:demo;margin-top:1.4rem;min-width:0;border:1px solid var(--line);border-radius:.6rem;background:var(--surface)}
 
-.demo-drawer summary {list-style:none;cursor:pointer;padding:.9rem 1.25rem;font:600 1rem var(--display-type);color:var(--accent)}
+.demo-drawer summary {gap:.7rem;list-style:none;cursor:pointer;padding:.9rem 1.25rem;font:600 1rem var(--display-type);color:var(--accent)}
 .demo-drawer summary::-webkit-details-marker {display:none}
-.demo-drawer summary span {font:1.5rem var(--mono)}
+.demo-drawer summary span {margin-left:auto;font:1.5rem var(--mono)}
 .demo-drawer[open] summary span {transform:rotate(45deg)}
 .demo-drawer[open] {padding-bottom:0}
 @media(prefers-reduced-motion:no-preference) {
