@@ -60,10 +60,10 @@ h1 {font:650 clamp(3.55rem,7.3vw,7rem)/.95 var(--display-type);letter-spacing:-.
 .hero-primary:hover {background:#244cdd}
 .hero-actions .hero-primary:focus-visible {outline-offset:5px}
 .hero-secondary:hover {color:var(--accent)}
-.knot {position:relative;aspect-ratio:1.12;isolation:isolate}
+.knot {position:relative;aspect-ratio:1.1;isolation:isolate;margin:0}
 .knot::before {content:'';position:absolute;inset:-4%;background:radial-gradient(var(--line) 1px,transparent 1.25px) center/19px 19px;mask-image:radial-gradient(ellipse,#000 38%,transparent 74%);z-index:-1}
-.knot canvas {width:100%;height:100%;position:absolute;inset:0}
-.knot span {position:absolute;right:0;bottom:0;color:var(--muted);font-size:.68rem;white-space:pre;pointer-events:none}
+.knot canvas {width:100%;height:98%;position:absolute;inset:0}
+.knot span {color:var(--muted);font-size:.68rem;min-width:19ch;text-align:center}
 .lead { color: var(--muted); font-size: clamp(1rem,1.5vw,1.2rem) }
 
 #projetos { border-top: 1px solid var(--line); scroll-margin-top: 1rem }
@@ -278,7 +278,7 @@ h2 { font: 620 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
   .hero-actions a {font-size:.98rem;min-height:46px;gap:.5rem}
   .hero-primary {padding-inline:1rem}
   .hero-statement {margin-top:1rem}
-  .knot {margin:.65rem auto 0;width:min(100%,23rem);aspect-ratio:1.23}
+  .knot {margin:.65rem auto 0;width:min(100%,23rem);aspect-ratio:1.08}
   .knot span {font-size:.58rem}
   .stage-copy h3 { font-size: clamp(2.35rem,9.1vw,3.3rem) }
   .screen-item { font-size: .72rem; padding: .24rem }
@@ -297,12 +297,12 @@ h2 { font: 620 clamp(1.9rem,3.2vw,3.15rem)/1.06 var(--display-type); letter-spac
   }
   :is(.screen-item,.viewer-button):active { transform: scale(.975); transition-duration: .1s }
   .page-content:not([data-page="/"]) { animation: page-enter .22s var(--ui-ease-out) both }
-  .hero-line { animation: title-reveal .46s var(--ui-ease-out) backwards }
-  .hero-line + .hero-line { animation-delay: .085s }
+  .hero-line { animation: title-reveal .68s var(--ui-ease-out) backwards }
+  .hero-line + .hero-line { animation-delay: .09s }
   .profile-portrait img { animation: portrait-reveal .5s var(--ui-ease-out) backwards }
 
   @keyframes page-enter { from { transform: translateY(7px) } }
-  @keyframes title-reveal { from { opacity: .72; transform: translateY(.13em); clip-path: inset(-12% 0) } to { clip-path: inset(-12% 0) } }
+  @keyframes title-reveal { from { transform: translateY(.48em); clip-path: inset(0 0 100%) } to { clip-path: inset(-12% 0) } }
   @keyframes portrait-reveal { from { opacity: .75; clip-path: inset(4% 0 8% 0) } to { clip-path: inset(0) } }
 }
 @supports (transition-behavior: allow-discrete) and (overlay: auto) {

@@ -1,0 +1,88 @@
+.knot::after {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,#235eff35,transparent 66%);
+}
+.knot figcaption {
+  position:absolute;bottom:-1.8rem;inset-inline:0;display:flex;gap:.5rem;
+  align-items:center;justify-content:center;
+}
+.knot button {
+  background:transparent;border:1px solid var(--line);border-radius:50%;color:var(--paper);
+  width:44px;height:44px;font:1.1rem Arial,sans-serif;
+}
+.knot button:is(:hover,:focus-visible) {border-color:var(--accent);color:var(--accent)}
+.knot button:active {background:var(--surface)}
+.adequa-intro {position:relative;isolation:isolate;overflow:hidden}
+.circuit {
+  position:absolute;right:-8%;top:0;height:100%;width:auto;z-index:-1;
+  stroke:#7ca0ff;stroke-width:1;opacity:.75;mask-image:linear-gradient(90deg,transparent 20%,#000 90%);
+}
+.circuit path:not(.packet) {opacity:.42}
+.circuit circle {fill:#9bcaff}
+.packet {stroke:#abecff;stroke-width:2;stroke-dasharray:26 420;stroke-dashoffset:26}
+@media(max-width:680px) {
+  .knot {margin-bottom:1.6rem}
+  .knot figcaption {bottom:-1.4rem}
+  .knot span {font-size:.66rem}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .exhibit {position:relative}
+  .exhibit::after {
+    content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;
+    border-radius:inherit;padding:2px;background:radial-gradient(150px circle at var(--spot,50% 50%),var(--highlight),transparent);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;transition:opacity .2s;
+  }
+  .exhibit:hover::after {opacity:1}
+}
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root),::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+  .knot button {transition:transform .2s var(--ui-ease-out),border-color .2s}
+  .knot button:active,.gallery-bar button:active {transform:scale(.92)}
+  .hero-period {display:inline-block;animation:dot-in .56s .48s backwards}
+  .hero-statement,.hero-actions,.knot figcaption {animation:lift .65s var(--ui-ease-out) backwards}
+  .hero-actions {animation-delay:.1s}
+  .knot figcaption {animation-delay:.28s}
+  .study.arrived :is(.project-stage,.adequa-intro),.profile-section.arrived h2,.site-end.arrived h2 {
+    animation:lift .62s var(--ui-ease-out) backwards
+  }
+  .study.arrived .exhibit {animation:uncover .76s .07s var(--ui-ease-out) backwards}
+  .study.arrived .packet {animation:transmit 1.8s var(--delay) ease-out 2}
+  .study.arrived .adequa-intro:hover .packet {animation-name:transmit-again}
+  .contact a span:last-child {transition:transform .25s var(--ui-ease-out)}
+  .contact a:is(:hover,:focus-visible) span:last-child {transform:translate(3px,-3px)}
+  @keyframes dot-in {0%{transform:scale(.3) translateY(-1em)}65%{transform:scale(1.1)}}
+  @keyframes lift {from {opacity:.4;transform:translateY(22px)}}
+  @keyframes uncover {from {clip-path:inset(0 0 35%);transform:translateY(24px);opacity:.38}to{clip-path:inset(0)}}
+  @keyframes transmit {to{stroke-dashoffset:-395}}
+  @keyframes transmit-again {to{stroke-dashoffset:-395}}
+}
+
+.orbit-frame {position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:1}
+.orbit {
+  position:absolute;inset:0;pointer-events:none;
+  --size:clamp(34px,3.85vw,54px);
+}
+.orbit::before,.orbit::after {
+  content:"";position:absolute;inset:15% 0 17%;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--accent) 15%,transparent);
+  transform:rotate(-32deg);
+}
+.orbit::after {transform:rotate(31deg);opacity:.55}
+.orbit img {
+  position:absolute;width:var(--size);height:var(--size);z-index:1;
+  background:var(--surface);border:1px solid var(--line);border-radius:27%;
+  padding:calc(var(--size)*.215);box-shadow:0 8px 22px #00154822;
+}
+.orbit img:nth-child(1) {left:5%;top:17%;rotate:-12deg}
+.orbit img:nth-child(2) {right:8%;top:11%;rotate:12deg}
+.orbit img:nth-child(3) {right:8%;bottom:14%;rotate:9deg}
+.orbit img:nth-child(4) {left:6%;bottom:19%;rotate:-9deg}
+@media(prefers-reduced-motion:no-preference) {
+  .orbit img {animation:float-in 1.2s var(--ui-ease-out) backwards}
+  .orbit img:nth-child(even) {animation-delay:.13s}
+  @keyframes float-in {from{opacity:0;transform:translateY(32px) scale(.6)}}
+}
+@media(max-width:680px) {
+  .orbit {inset:1%}
+}

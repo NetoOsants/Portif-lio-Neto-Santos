@@ -99,13 +99,22 @@ export default function CaseStudy({project}) {
   }
   return h("article", {className:"study " + project.id, id:project.id, "aria-labelledby":project.id+"-titulo"},
     project.id === "transagua" ? h(WaterStage,{project}) : h("div", {className:"adequa-intro"},
+      h("svg",{className:"circuit",viewBox:"0 0 220 160","aria-hidden":true,fill:"none"},
+        [0,1,2,3,4].map(i=>h("g",{key:i,transform:"translate("+(i*15)+" "+(i*12)+")"},
+          h("path",{d:"M0 138H52L118 72V34L154 -2H235"}),
+          h("circle",{cx:118,cy:34,r:3}),
+          h("path",{className:"packet",d:"M0 138H52L118 72V34L154 -2H235",style:{"--delay":i*.12+"s"}})))) ,
       h("div", null, h("p", {className:"area"}, "02 / "+project.area), h("h3", {id:project.id+"-titulo"}, project.name)),
       h("p", {className:"summary"}, project.summary)),
 
     h("section",{className:"project-gallery",id:project.id+"-telas","aria-labelledby":project.id+"-galeria"},
     h("div",{className:"gallery-bar"},h("h4",{className:"gallery-title",id:project.id+"-galeria",ref:galleryTitle,tabIndex:-1},"Telas do projeto"),
       h("div",null,[-1,1].map(dir=>h("button",{type:"button",key:dir,"aria-label":(dir<0?"Tela anterior de ":"Próxima tela de ")+project.name,onClick:()=>advance(dir)},dir<0?"←":"→")))),
-    h("div",{className:"exhibit"},
+    h("div",{className:"exhibit",onPointerMove:event=>{
+      if (event.pointerType!=="mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const box=event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--spot", (event.clientX-box.left)+"px "+(event.clientY-box.top)+"px");
+    }},
       h("div",{className:"display",...touchHandlers},
         h("button",{type:"button",className:"image-button",onClick:openGallery,"aria-label":"Ampliar " + screen[1] + " de " + project.name},
           h("span",{className:"image-track",ref:trackRef},

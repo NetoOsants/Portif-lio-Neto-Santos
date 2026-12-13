@@ -9,6 +9,7 @@ import GitHub from './pages/GitHub';
 import '@fontsource-variable/space-grotesk';
 import './style.css';
 import './demos.css';
+import './motion.css';
 
 createRoot(document.getElementById('root')).render(
   h(React.StrictMode,null,h(ThemeProvider,null,h(BrowserRouter,null,

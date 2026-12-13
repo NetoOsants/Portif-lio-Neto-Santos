@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|icones/|telas/).*)",
+      "source": "/((?!assets/|icones/|telas/|ns[.]svg).*)",
       "destination": "/index.html"
     }
   ]
